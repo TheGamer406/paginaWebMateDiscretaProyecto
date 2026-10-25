@@ -1,0 +1,3060 @@
+{
+  "(R AND S) OR (R AND NOT S)": {
+    "ok": true,
+    "datos": {
+      "consulta": "(R AND S) OR (R AND NOT S)",
+      "tokens": [
+        {
+          "tipo": "(",
+          "valor": "("
+        },
+        {
+          "tipo": "VAR",
+          "valor": "r"
+        },
+        {
+          "tipo": "Y",
+          "valor": "AND"
+        },
+        {
+          "tipo": "VAR",
+          "valor": "s"
+        },
+        {
+          "tipo": ")",
+          "valor": ")"
+        },
+        {
+          "tipo": "O",
+          "valor": "OR"
+        },
+        {
+          "tipo": "(",
+          "valor": "("
+        },
+        {
+          "tipo": "VAR",
+          "valor": "r"
+        },
+        {
+          "tipo": "Y",
+          "valor": "AND"
+        },
+        {
+          "tipo": "NO",
+          "valor": "NOT"
+        },
+        {
+          "tipo": "VAR",
+          "valor": "s"
+        },
+        {
+          "tipo": ")",
+          "valor": ")"
+        }
+      ],
+      "variables": [
+        "r",
+        "s"
+      ],
+      "original": {
+        "texto": "r ∧ s ∨ r ∧ ¬s",
+        "palabras": "r AND s OR r AND NOT s",
+        "arbol": {
+          "tipo": "O",
+          "hijos": [
+            {
+              "tipo": "Y",
+              "hijos": [
+                {
+                  "tipo": "VAR",
+                  "nombre": "r"
+                },
+                {
+                  "tipo": "VAR",
+                  "nombre": "s"
+                }
+              ]
+            },
+            {
+              "tipo": "Y",
+              "hijos": [
+                {
+                  "tipo": "VAR",
+                  "nombre": "r"
+                },
+                {
+                  "tipo": "NO",
+                  "hijos": [
+                    {
+                      "tipo": "VAR",
+                      "nombre": "s"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "literales": 4
+      },
+      "traza": [
+        {
+          "n": 1,
+          "ley": "Distributiva (factor común)",
+          "antes": "r ∧ s ∨ r ∧ ¬s",
+          "despues": "r ∧ (s ∨ ¬s)",
+          "expresion": "r ∧ (s ∨ ¬s)",
+          "arbol": {
+            "tipo": "Y",
+            "hijos": [
+              {
+                "tipo": "VAR",
+                "nombre": "r"
+              },
+              {
+                "tipo": "O",
+                "hijos": [
+                  {
+                    "tipo": "VAR",
+                    "nombre": "s"
+                  },
+                  {
+                    "tipo": "NO",
+                    "hijos": [
+                      {
+                        "tipo": "VAR",
+                        "nombre": "s"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "n": 2,
+          "ley": "Complemento",
+          "antes": "s ∨ ¬s",
+          "despues": "1",
+          "expresion": "r ∧ 1",
+          "arbol": {
+            "tipo": "Y",
+            "hijos": [
+              {
+                "tipo": "VAR",
+                "nombre": "r"
+              },
+              {
+                "tipo": "CONST",
+                "valor": 1
+              }
+            ]
+          }
+        },
+        {
+          "n": 3,
+          "ley": "Identidad",
+          "antes": "r ∧ 1",
+          "despues": "r",
+          "expresion": "r",
+          "arbol": {
+            "tipo": "VAR",
+            "nombre": "r"
+          }
+        }
+      ],
+      "algebraica": {
+        "texto": "r",
+        "literales": 1
+      },
+      "qm": {
+        "variables": [
+          "r",
+          "s"
+        ],
+        "minterminos": [
+          2,
+          3
+        ],
+        "minterminos_bin": [
+          "10",
+          "11"
+        ],
+        "rondas": [
+          {
+            "grupos": [
+              {
+                "unos": 1,
+                "implicantes": [
+                  "10"
+                ]
+              },
+              {
+                "unos": 2,
+                "implicantes": [
+                  "11"
+                ]
+              }
+            ],
+            "combinaciones": [
+              [
+                "10",
+                "11",
+                "1-"
+              ]
+            ],
+            "primos": []
+          },
+          {
+            "grupos": [
+              {
+                "unos": 1,
+                "implicantes": [
+                  "1-"
+                ]
+              }
+            ],
+            "combinaciones": [],
+            "primos": [
+              "1-"
+            ]
+          }
+        ],
+        "primos": [
+          "1-"
+        ],
+        "cobertura": {
+          "1-": [
+            2,
+            3
+          ]
+        },
+        "esenciales": [
+          "1-"
+        ],
+        "seleccion": [
+          "1-"
+        ],
+        "dnf": "r",
+        "dnf_factorizada": "r",
+        "traza_post": []
+      },
+      "final": {
+        "texto": "r",
+        "palabras": "r",
+        "arbol": {
+          "tipo": "VAR",
+          "nombre": "r"
+        },
+        "literales": 1,
+        "metodo": "algebraica"
+      },
+      "equivalencia": {
+        "variables": [
+          "r",
+          "s"
+        ],
+        "equivalentes": true,
+        "filas": [
+          {
+            "valores": [
+              1,
+              1
+            ],
+            "original": 1,
+            "optimizada": 1
+          },
+          {
+            "valores": [
+              1,
+              0
+            ],
+            "original": 1,
+            "optimizada": 1
+          },
+          {
+            "valores": [
+              0,
+              1
+            ],
+            "original": 0,
+            "optimizada": 0
+          },
+          {
+            "valores": [
+              0,
+              0
+            ],
+            "original": 0,
+            "optimizada": 0
+          }
+        ]
+      },
+      "aviso": "",
+      "coleccion": {
+        "N": 1000,
+        "literales_antes": 4,
+        "literales_despues": 1,
+        "peor_caso_antes": 4000,
+        "peor_caso_despues": 1000,
+        "ahorro_peor_caso_pct": 75.0,
+        "reales_antes": 2000,
+        "reales_despues": 1000,
+        "ahorro_real_pct": 50.0,
+        "resultados_antes": 0,
+        "resultados_despues": 0,
+        "mismos_resultados": true
+      },
+      "muestra_ofertas": []
+    }
+  },
+  "NOT (NOT A OR NOT B) OR (A AND B AND C)": {
+    "ok": true,
+    "datos": {
+      "consulta": "NOT (NOT A OR NOT B) OR (A AND B AND C)",
+      "tokens": [
+        {
+          "tipo": "NO",
+          "valor": "NOT"
+        },
+        {
+          "tipo": "(",
+          "valor": "("
+        },
+        {
+          "tipo": "NO",
+          "valor": "NOT"
+        },
+        {
+          "tipo": "VAR",
+          "valor": "a"
+        },
+        {
+          "tipo": "O",
+          "valor": "OR"
+        },
+        {
+          "tipo": "NO",
+          "valor": "NOT"
+        },
+        {
+          "tipo": "VAR",
+          "valor": "b"
+        },
+        {
+          "tipo": ")",
+          "valor": ")"
+        },
+        {
+          "tipo": "O",
+          "valor": "OR"
+        },
+        {
+          "tipo": "(",
+          "valor": "("
+        },
+        {
+          "tipo": "VAR",
+          "valor": "a"
+        },
+        {
+          "tipo": "Y",
+          "valor": "AND"
+        },
+        {
+          "tipo": "VAR",
+          "valor": "b"
+        },
+        {
+          "tipo": "Y",
+          "valor": "AND"
+        },
+        {
+          "tipo": "VAR",
+          "valor": "c"
+        },
+        {
+          "tipo": ")",
+          "valor": ")"
+        }
+      ],
+      "variables": [
+        "a",
+        "b",
+        "c"
+      ],
+      "original": {
+        "texto": "¬(¬a ∨ ¬b) ∨ a ∧ b ∧ c",
+        "palabras": "NOT (NOT a OR NOT b) OR a AND b AND c",
+        "arbol": {
+          "tipo": "O",
+          "hijos": [
+            {
+              "tipo": "NO",
+              "hijos": [
+                {
+                  "tipo": "O",
+                  "hijos": [
+                    {
+                      "tipo": "NO",
+                      "hijos": [
+                        {
+                          "tipo": "VAR",
+                          "nombre": "a"
+                        }
+                      ]
+                    },
+                    {
+                      "tipo": "NO",
+                      "hijos": [
+                        {
+                          "tipo": "VAR",
+                          "nombre": "b"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tipo": "Y",
+              "hijos": [
+                {
+                  "tipo": "VAR",
+                  "nombre": "a"
+                },
+                {
+                  "tipo": "VAR",
+                  "nombre": "b"
+                },
+                {
+                  "tipo": "VAR",
+                  "nombre": "c"
+                }
+              ]
+            }
+          ]
+        },
+        "literales": 5
+      },
+      "traza": [
+        {
+          "n": 1,
+          "ley": "De Morgan",
+          "antes": "¬(¬a ∨ ¬b)",
+          "despues": "¬¬a ∧ ¬¬b",
+          "expresion": "¬¬a ∧ ¬¬b ∨ a ∧ b ∧ c",
+          "arbol": {
+            "tipo": "O",
+            "hijos": [
+              {
+                "tipo": "Y",
+                "hijos": [
+                  {
+                    "tipo": "NO",
+                    "hijos": [
+                      {
+                        "tipo": "NO",
+                        "hijos": [
+                          {
+                            "tipo": "VAR",
+                            "nombre": "a"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tipo": "NO",
+                    "hijos": [
+                      {
+                        "tipo": "NO",
+                        "hijos": [
+                          {
+                            "tipo": "VAR",
+                            "nombre": "b"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tipo": "Y",
+                "hijos": [
+                  {
+                    "tipo": "VAR",
+                    "nombre": "a"
+                  },
+                  {
+                    "tipo": "VAR",
+                    "nombre": "b"
+                  },
+                  {
+                    "tipo": "VAR",
+                    "nombre": "c"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "n": 2,
+          "ley": "Doble negación",
+          "antes": "¬¬a",
+          "despues": "a",
+          "expresion": "a ∧ ¬¬b ∨ a ∧ b ∧ c",
+          "arbol": {
+            "tipo": "O",
+            "hijos": [
+              {
+                "tipo": "Y",
+                "hijos": [
+                  {
+                    "tipo": "VAR",
+                    "nombre": "a"
+                  },
+                  {
+                    "tipo": "NO",
+                    "hijos": [
+                      {
+                        "tipo": "NO",
+                        "hijos": [
+                          {
+                            "tipo": "VAR",
+                            "nombre": "b"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tipo": "Y",
+                "hijos": [
+                  {
+                    "tipo": "VAR",
+                    "nombre": "a"
+                  },
+                  {
+                    "tipo": "VAR",
+                    "nombre": "b"
+                  },
+                  {
+                    "tipo": "VAR",
+                    "nombre": "c"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "n": 3,
+          "ley": "Doble negación",
+          "antes": "¬¬b",
+          "despues": "b",
+          "expresion": "a ∧ b ∨ a ∧ b ∧ c",
+          "arbol": {
+            "tipo": "O",
+            "hijos": [
+              {
+                "tipo": "Y",
+                "hijos": [
+                  {
+                    "tipo": "VAR",
+                    "nombre": "a"
+                  },
+                  {
+                    "tipo": "VAR",
+                    "nombre": "b"
+                  }
+                ]
+              },
+              {
+                "tipo": "Y",
+                "hijos": [
+                  {
+                    "tipo": "VAR",
+                    "nombre": "a"
+                  },
+                  {
+                    "tipo": "VAR",
+                    "nombre": "b"
+                  },
+                  {
+                    "tipo": "VAR",
+                    "nombre": "c"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "n": 4,
+          "ley": "Absorción",
+          "antes": "a ∧ b ∨ a ∧ b ∧ c",
+          "despues": "a ∧ b",
+          "expresion": "a ∧ b",
+          "arbol": {
+            "tipo": "Y",
+            "hijos": [
+              {
+                "tipo": "VAR",
+                "nombre": "a"
+              },
+              {
+                "tipo": "VAR",
+                "nombre": "b"
+              }
+            ]
+          }
+        }
+      ],
+      "algebraica": {
+        "texto": "a ∧ b",
+        "literales": 2
+      },
+      "qm": {
+        "variables": [
+          "a",
+          "b",
+          "c"
+        ],
+        "minterminos": [
+          6,
+          7
+        ],
+        "minterminos_bin": [
+          "110",
+          "111"
+        ],
+        "rondas": [
+          {
+            "grupos": [
+              {
+                "unos": 2,
+                "implicantes": [
+                  "110"
+                ]
+              },
+              {
+                "unos": 3,
+                "implicantes": [
+                  "111"
+                ]
+              }
+            ],
+            "combinaciones": [
+              [
+                "110",
+                "111",
+                "11-"
+              ]
+            ],
+            "primos": []
+          },
+          {
+            "grupos": [
+              {
+                "unos": 2,
+                "implicantes": [
+                  "11-"
+                ]
+              }
+            ],
+            "combinaciones": [],
+            "primos": [
+              "11-"
+            ]
+          }
+        ],
+        "primos": [
+          "11-"
+        ],
+        "cobertura": {
+          "11-": [
+            6,
+            7
+          ]
+        },
+        "esenciales": [
+          "11-"
+        ],
+        "seleccion": [
+          "11-"
+        ],
+        "dnf": "a ∧ b",
+        "dnf_factorizada": "a ∧ b",
+        "traza_post": []
+      },
+      "final": {
+        "texto": "a ∧ b",
+        "palabras": "a AND b",
+        "arbol": {
+          "tipo": "Y",
+          "hijos": [
+            {
+              "tipo": "VAR",
+              "nombre": "a"
+            },
+            {
+              "tipo": "VAR",
+              "nombre": "b"
+            }
+          ]
+        },
+        "literales": 2,
+        "metodo": "algebraica"
+      },
+      "equivalencia": {
+        "variables": [
+          "a",
+          "b",
+          "c"
+        ],
+        "equivalentes": true,
+        "filas": [
+          {
+            "valores": [
+              1,
+              1,
+              1
+            ],
+            "original": 1,
+            "optimizada": 1
+          },
+          {
+            "valores": [
+              1,
+              1,
+              0
+            ],
+            "original": 1,
+            "optimizada": 1
+          },
+          {
+            "valores": [
+              1,
+              0,
+              1
+            ],
+            "original": 0,
+            "optimizada": 0
+          },
+          {
+            "valores": [
+              1,
+              0,
+              0
+            ],
+            "original": 0,
+            "optimizada": 0
+          },
+          {
+            "valores": [
+              0,
+              1,
+              1
+            ],
+            "original": 0,
+            "optimizada": 0
+          },
+          {
+            "valores": [
+              0,
+              1,
+              0
+            ],
+            "original": 0,
+            "optimizada": 0
+          },
+          {
+            "valores": [
+              0,
+              0,
+              1
+            ],
+            "original": 0,
+            "optimizada": 0
+          },
+          {
+            "valores": [
+              0,
+              0,
+              0
+            ],
+            "original": 0,
+            "optimizada": 0
+          }
+        ]
+      },
+      "aviso": "",
+      "coleccion": {
+        "N": 1000,
+        "literales_antes": 5,
+        "literales_despues": 2,
+        "peor_caso_antes": 5000,
+        "peor_caso_despues": 2000,
+        "ahorro_peor_caso_pct": 60.0,
+        "reales_antes": 2000,
+        "reales_despues": 1000,
+        "ahorro_real_pct": 50.0,
+        "resultados_antes": 0,
+        "resultados_despues": 0,
+        "mismos_resultados": true
+      },
+      "muestra_ofertas": []
+    }
+  },
+  "python AND (remoto OR híbrido) AND NOT senior": {
+    "ok": true,
+    "datos": {
+      "consulta": "python AND (remoto OR híbrido) AND NOT senior",
+      "tokens": [
+        {
+          "tipo": "VAR",
+          "valor": "python"
+        },
+        {
+          "tipo": "Y",
+          "valor": "AND"
+        },
+        {
+          "tipo": "(",
+          "valor": "("
+        },
+        {
+          "tipo": "VAR",
+          "valor": "remoto"
+        },
+        {
+          "tipo": "O",
+          "valor": "OR"
+        },
+        {
+          "tipo": "VAR",
+          "valor": "híbrido"
+        },
+        {
+          "tipo": ")",
+          "valor": ")"
+        },
+        {
+          "tipo": "Y",
+          "valor": "AND"
+        },
+        {
+          "tipo": "NO",
+          "valor": "NOT"
+        },
+        {
+          "tipo": "VAR",
+          "valor": "senior"
+        }
+      ],
+      "variables": [
+        "python",
+        "remoto",
+        "híbrido",
+        "senior"
+      ],
+      "original": {
+        "texto": "python ∧ (remoto ∨ híbrido) ∧ ¬senior",
+        "palabras": "python AND (remoto OR híbrido) AND NOT senior",
+        "arbol": {
+          "tipo": "Y",
+          "hijos": [
+            {
+              "tipo": "VAR",
+              "nombre": "python"
+            },
+            {
+              "tipo": "O",
+              "hijos": [
+                {
+                  "tipo": "VAR",
+                  "nombre": "remoto"
+                },
+                {
+                  "tipo": "VAR",
+                  "nombre": "híbrido"
+                }
+              ]
+            },
+            {
+              "tipo": "NO",
+              "hijos": [
+                {
+                  "tipo": "VAR",
+                  "nombre": "senior"
+                }
+              ]
+            }
+          ]
+        },
+        "literales": 4
+      },
+      "traza": [],
+      "algebraica": {
+        "texto": "python ∧ (remoto ∨ híbrido) ∧ ¬senior",
+        "literales": 4
+      },
+      "qm": {
+        "variables": [
+          "python",
+          "remoto",
+          "híbrido",
+          "senior"
+        ],
+        "minterminos": [
+          10,
+          12,
+          14
+        ],
+        "minterminos_bin": [
+          "1010",
+          "1100",
+          "1110"
+        ],
+        "rondas": [
+          {
+            "grupos": [
+              {
+                "unos": 2,
+                "implicantes": [
+                  "1010",
+                  "1100"
+                ]
+              },
+              {
+                "unos": 3,
+                "implicantes": [
+                  "1110"
+                ]
+              }
+            ],
+            "combinaciones": [
+              [
+                "1010",
+                "1110",
+                "1-10"
+              ],
+              [
+                "1100",
+                "1110",
+                "11-0"
+              ]
+            ],
+            "primos": []
+          },
+          {
+            "grupos": [
+              {
+                "unos": 2,
+                "implicantes": [
+                  "1-10",
+                  "11-0"
+                ]
+              }
+            ],
+            "combinaciones": [],
+            "primos": [
+              "1-10",
+              "11-0"
+            ]
+          }
+        ],
+        "primos": [
+          "1-10",
+          "11-0"
+        ],
+        "cobertura": {
+          "1-10": [
+            10,
+            14
+          ],
+          "11-0": [
+            12,
+            14
+          ]
+        },
+        "esenciales": [
+          "1-10",
+          "11-0"
+        ],
+        "seleccion": [
+          "1-10",
+          "11-0"
+        ],
+        "dnf": "python ∧ híbrido ∧ ¬senior ∨ python ∧ remoto ∧ ¬senior",
+        "dnf_factorizada": "python ∧ ¬senior ∧ (híbrido ∨ remoto)",
+        "traza_post": [
+          {
+            "n": 1,
+            "ley": "Distributiva (factor común)",
+            "antes": "python ∧ híbrido ∧ ¬senior ∨ python ∧ remoto ∧ ¬senior",
+            "despues": "python ∧ (híbrido ∧ ¬senior ∨ remoto ∧ ¬senior)",
+            "expresion": "python ∧ (híbrido ∧ ¬senior ∨ remoto ∧ ¬senior)",
+            "arbol": {
+              "tipo": "Y",
+              "hijos": [
+                {
+                  "tipo": "VAR",
+                  "nombre": "python"
+                },
+                {
+                  "tipo": "O",
+                  "hijos": [
+                    {
+                      "tipo": "Y",
+                      "hijos": [
+                        {
+                          "tipo": "VAR",
+                          "nombre": "híbrido"
+                        },
+                        {
+                          "tipo": "NO",
+                          "hijos": [
+                            {
+                              "tipo": "VAR",
+                              "nombre": "senior"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tipo": "Y",
+                      "hijos": [
+                        {
+                          "tipo": "VAR",
+                          "nombre": "remoto"
+                        },
+                        {
+                          "tipo": "NO",
+                          "hijos": [
+                            {
+                              "tipo": "VAR",
+                              "nombre": "senior"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "n": 2,
+            "ley": "Distributiva (factor común)",
+            "antes": "híbrido ∧ ¬senior ∨ remoto ∧ ¬senior",
+            "despues": "¬senior ∧ (híbrido ∨ remoto)",
+            "expresion": "python ∧ ¬senior ∧ (híbrido ∨ remoto)",
+            "arbol": {
+              "tipo": "Y",
+              "hijos": [
+                {
+                  "tipo": "VAR",
+                  "nombre": "python"
+                },
+                {
+                  "tipo": "Y",
+                  "hijos": [
+                    {
+                      "tipo": "NO",
+                      "hijos": [
+                        {
+                          "tipo": "VAR",
+                          "nombre": "senior"
+                        }
+                      ]
+                    },
+                    {
+                      "tipo": "O",
+                      "hijos": [
+                        {
+                          "tipo": "VAR",
+                          "nombre": "híbrido"
+                        },
+                        {
+                          "tipo": "VAR",
+                          "nombre": "remoto"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "n": 3,
+            "ley": "Asociativa",
+            "antes": "python ∧ ¬senior ∧ (híbrido ∨ remoto)",
+            "despues": "python ∧ ¬senior ∧ (híbrido ∨ remoto)",
+            "expresion": "python ∧ ¬senior ∧ (híbrido ∨ remoto)",
+            "arbol": {
+              "tipo": "Y",
+              "hijos": [
+                {
+                  "tipo": "VAR",
+                  "nombre": "python"
+                },
+                {
+                  "tipo": "NO",
+                  "hijos": [
+                    {
+                      "tipo": "VAR",
+                      "nombre": "senior"
+                    }
+                  ]
+                },
+                {
+                  "tipo": "O",
+                  "hijos": [
+                    {
+                      "tipo": "VAR",
+                      "nombre": "híbrido"
+                    },
+                    {
+                      "tipo": "VAR",
+                      "nombre": "remoto"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "final": {
+        "texto": "python ∧ (remoto ∨ híbrido) ∧ ¬senior",
+        "palabras": "python AND (remoto OR híbrido) AND NOT senior",
+        "arbol": {
+          "tipo": "Y",
+          "hijos": [
+            {
+              "tipo": "VAR",
+              "nombre": "python"
+            },
+            {
+              "tipo": "O",
+              "hijos": [
+                {
+                  "tipo": "VAR",
+                  "nombre": "remoto"
+                },
+                {
+                  "tipo": "VAR",
+                  "nombre": "híbrido"
+                }
+              ]
+            },
+            {
+              "tipo": "NO",
+              "hijos": [
+                {
+                  "tipo": "VAR",
+                  "nombre": "senior"
+                }
+              ]
+            }
+          ]
+        },
+        "literales": 4,
+        "metodo": "algebraica"
+      },
+      "equivalencia": {
+        "variables": [
+          "python",
+          "remoto",
+          "híbrido",
+          "senior"
+        ],
+        "equivalentes": true,
+        "filas": [
+          {
+            "valores": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "original": 0,
+            "optimizada": 0
+          },
+          {
+            "valores": [
+              1,
+              1,
+              1,
+              0
+            ],
+            "original": 1,
+            "optimizada": 1
+          },
+          {
+            "valores": [
+              1,
+              1,
+              0,
+              1
+            ],
+            "original": 0,
+            "optimizada": 0
+          },
+          {
+            "valores": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "original": 1,
+            "optimizada": 1
+          },
+          {
+            "valores": [
+              1,
+              0,
+              1,
+              1
+            ],
+            "original": 0,
+            "optimizada": 0
+          },
+          {
+            "valores": [
+              1,
+              0,
+              1,
+              0
+            ],
+            "original": 1,
+            "optimizada": 1
+          },
+          {
+            "valores": [
+              1,
+              0,
+              0,
+              1
+            ],
+            "original": 0,
+            "optimizada": 0
+          },
+          {
+            "valores": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "original": 0,
+            "optimizada": 0
+          },
+          {
+            "valores": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "original": 0,
+            "optimizada": 0
+          },
+          {
+            "valores": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "original": 0,
+            "optimizada": 0
+          },
+          {
+            "valores": [
+              0,
+              1,
+              0,
+              1
+            ],
+            "original": 0,
+            "optimizada": 0
+          },
+          {
+            "valores": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "original": 0,
+            "optimizada": 0
+          },
+          {
+            "valores": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "original": 0,
+            "optimizada": 0
+          },
+          {
+            "valores": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "original": 0,
+            "optimizada": 0
+          },
+          {
+            "valores": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "original": 0,
+            "optimizada": 0
+          },
+          {
+            "valores": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "original": 0,
+            "optimizada": 0
+          }
+        ]
+      },
+      "aviso": "",
+      "coleccion": {
+        "N": 1000,
+        "literales_antes": 4,
+        "literales_despues": 4,
+        "peor_caso_antes": 4000,
+        "peor_caso_despues": 4000,
+        "ahorro_peor_caso_pct": 0.0,
+        "reales_antes": 1271,
+        "reales_despues": 1271,
+        "ahorro_real_pct": 0.0,
+        "resultados_antes": 65,
+        "resultados_despues": 65,
+        "mismos_resultados": true
+      },
+      "muestra_ofertas": [
+        {
+          "id": 25,
+          "titulo": "Desarrollador/a python · semi · híbrido",
+          "terminos": [
+            "híbrido",
+            "python",
+            "semi"
+          ]
+        },
+        {
+          "id": 53,
+          "titulo": "Desarrollador/a python · junior · remoto",
+          "terminos": [
+            "docker",
+            "junior",
+            "python",
+            "remoto",
+            "sql"
+          ]
+        },
+        {
+          "id": 66,
+          "titulo": "Desarrollador/a python · semi · híbrido",
+          "terminos": [
+            "aws",
+            "docker",
+            "híbrido",
+            "python",
+            "react",
+            "semi"
+          ]
+        },
+        {
+          "id": 83,
+          "titulo": "Desarrollador/a python · junior · híbrido",
+          "terminos": [
+            "git",
+            "híbrido",
+            "junior",
+            "python",
+            "react"
+          ]
+        },
+        {
+          "id": 129,
+          "titulo": "Desarrollador/a python · semi · remoto",
+          "terminos": [
+            "python",
+            "remoto",
+            "semi"
+          ]
+        },
+        {
+          "id": 161,
+          "titulo": "Desarrollador/a python · semi · remoto",
+          "terminos": [
+            "agile",
+            "aws",
+            "python",
+            "remoto",
+            "semi",
+            "sql"
+          ]
+        },
+        {
+          "id": 166,
+          "titulo": "Desarrollador/a python · semi · remoto",
+          "terminos": [
+            "python",
+            "remoto",
+            "semi"
+          ]
+        },
+        {
+          "id": 176,
+          "titulo": "Desarrollador/a python · semi · remoto",
+          "terminos": [
+            "agile",
+            "python",
+            "remoto",
+            "semi"
+          ]
+        },
+        {
+          "id": 180,
+          "titulo": "Desarrollador/a python · semi · híbrido",
+          "terminos": [
+            "híbrido",
+            "python",
+            "semi"
+          ]
+        },
+        {
+          "id": 184,
+          "titulo": "Desarrollador/a python · junior · remoto",
+          "terminos": [
+            "docker",
+            "inglés",
+            "junior",
+            "python",
+            "remoto"
+          ]
+        }
+      ]
+    }
+  },
+  "(python AND remoto) OR (python AND híbrido) OR (python AND presencial)": {
+    "ok": true,
+    "datos": {
+      "consulta": "(python AND remoto) OR (python AND híbrido) OR (python AND presencial)",
+      "tokens": [
+        {
+          "tipo": "(",
+          "valor": "("
+        },
+        {
+          "tipo": "VAR",
+          "valor": "python"
+        },
+        {
+          "tipo": "Y",
+          "valor": "AND"
+        },
+        {
+          "tipo": "VAR",
+          "valor": "remoto"
+        },
+        {
+          "tipo": ")",
+          "valor": ")"
+        },
+        {
+          "tipo": "O",
+          "valor": "OR"
+        },
+        {
+          "tipo": "(",
+          "valor": "("
+        },
+        {
+          "tipo": "VAR",
+          "valor": "python"
+        },
+        {
+          "tipo": "Y",
+          "valor": "AND"
+        },
+        {
+          "tipo": "VAR",
+          "valor": "híbrido"
+        },
+        {
+          "tipo": ")",
+          "valor": ")"
+        },
+        {
+          "tipo": "O",
+          "valor": "OR"
+        },
+        {
+          "tipo": "(",
+          "valor": "("
+        },
+        {
+          "tipo": "VAR",
+          "valor": "python"
+        },
+        {
+          "tipo": "Y",
+          "valor": "AND"
+        },
+        {
+          "tipo": "VAR",
+          "valor": "presencial"
+        },
+        {
+          "tipo": ")",
+          "valor": ")"
+        }
+      ],
+      "variables": [
+        "python",
+        "remoto",
+        "híbrido",
+        "presencial"
+      ],
+      "original": {
+        "texto": "python ∧ remoto ∨ python ∧ híbrido ∨ python ∧ presencial",
+        "palabras": "python AND remoto OR python AND híbrido OR python AND presencial",
+        "arbol": {
+          "tipo": "O",
+          "hijos": [
+            {
+              "tipo": "Y",
+              "hijos": [
+                {
+                  "tipo": "VAR",
+                  "nombre": "python"
+                },
+                {
+                  "tipo": "VAR",
+                  "nombre": "remoto"
+                }
+              ]
+            },
+            {
+              "tipo": "Y",
+              "hijos": [
+                {
+                  "tipo": "VAR",
+                  "nombre": "python"
+                },
+                {
+                  "tipo": "VAR",
+                  "nombre": "híbrido"
+                }
+              ]
+            },
+            {
+              "tipo": "Y",
+              "hijos": [
+                {
+                  "tipo": "VAR",
+                  "nombre": "python"
+                },
+                {
+                  "tipo": "VAR",
+                  "nombre": "presencial"
+                }
+              ]
+            }
+          ]
+        },
+        "literales": 6
+      },
+      "traza": [
+        {
+          "n": 1,
+          "ley": "Distributiva (factor común)",
+          "antes": "python ∧ remoto ∨ python ∧ híbrido ∨ python ∧ presencial",
+          "despues": "python ∧ (remoto ∨ híbrido ∨ presencial)",
+          "expresion": "python ∧ (remoto ∨ híbrido ∨ presencial)",
+          "arbol": {
+            "tipo": "Y",
+            "hijos": [
+              {
+                "tipo": "VAR",
+                "nombre": "python"
+              },
+              {
+                "tipo": "O",
+                "hijos": [
+                  {
+                    "tipo": "VAR",
+                    "nombre": "remoto"
+                  },
+                  {
+                    "tipo": "VAR",
+                    "nombre": "híbrido"
+                  },
+                  {
+                    "tipo": "VAR",
+                    "nombre": "presencial"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "algebraica": {
+        "texto": "python ∧ (remoto ∨ híbrido ∨ presencial)",
+        "literales": 4
+      },
+      "qm": {
+        "variables": [
+          "python",
+          "remoto",
+          "híbrido",
+          "presencial"
+        ],
+        "minterminos": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "minterminos_bin": [
+          "1001",
+          "1010",
+          "1011",
+          "1100",
+          "1101",
+          "1110",
+          "1111"
+        ],
+        "rondas": [
+          {
+            "grupos": [
+              {
+                "unos": 2,
+                "implicantes": [
+                  "1001",
+                  "1010",
+                  "1100"
+                ]
+              },
+              {
+                "unos": 3,
+                "implicantes": [
+                  "1011",
+                  "1101",
+                  "1110"
+                ]
+              },
+              {
+                "unos": 4,
+                "implicantes": [
+                  "1111"
+                ]
+              }
+            ],
+            "combinaciones": [
+              [
+                "1001",
+                "1011",
+                "10-1"
+              ],
+              [
+                "1001",
+                "1101",
+                "1-01"
+              ],
+              [
+                "1010",
+                "1011",
+                "101-"
+              ],
+              [
+                "1010",
+                "1110",
+                "1-10"
+              ],
+              [
+                "1100",
+                "1101",
+                "110-"
+              ],
+              [
+                "1100",
+                "1110",
+                "11-0"
+              ],
+              [
+                "1011",
+                "1111",
+                "1-11"
+              ],
+              [
+                "1101",
+                "1111",
+                "11-1"
+              ],
+              [
+                "1110",
+                "1111",
+                "111-"
+              ]
+            ],
+            "primos": []
+          },
+          {
+            "grupos": [
+              {
+                "unos": 2,
+                "implicantes": [
+                  "1-01",
+                  "1-10",
+                  "10-1",
+                  "101-",
+                  "11-0",
+                  "110-"
+                ]
+              },
+              {
+                "unos": 3,
+                "implicantes": [
+                  "1-11",
+                  "11-1",
+                  "111-"
+                ]
+              }
+            ],
+            "combinaciones": [
+              [
+                "1-01",
+                "1-11",
+                "1--1"
+              ],
+              [
+                "1-10",
+                "1-11",
+                "1-1-"
+              ],
+              [
+                "10-1",
+                "11-1",
+                "1--1"
+              ],
+              [
+                "101-",
+                "111-",
+                "1-1-"
+              ],
+              [
+                "11-0",
+                "11-1",
+                "11--"
+              ],
+              [
+                "110-",
+                "111-",
+                "11--"
+              ]
+            ],
+            "primos": []
+          },
+          {
+            "grupos": [
+              {
+                "unos": 2,
+                "implicantes": [
+                  "1--1",
+                  "1-1-",
+                  "11--"
+                ]
+              }
+            ],
+            "combinaciones": [],
+            "primos": [
+              "1--1",
+              "1-1-",
+              "11--"
+            ]
+          }
+        ],
+        "primos": [
+          "1--1",
+          "1-1-",
+          "11--"
+        ],
+        "cobertura": {
+          "1--1": [
+            9,
+            11,
+            13,
+            15
+          ],
+          "1-1-": [
+            10,
+            11,
+            14,
+            15
+          ],
+          "11--": [
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        "esenciales": [
+          "1--1",
+          "1-1-",
+          "11--"
+        ],
+        "seleccion": [
+          "1--1",
+          "1-1-",
+          "11--"
+        ],
+        "dnf": "python ∧ presencial ∨ python ∧ híbrido ∨ python ∧ remoto",
+        "dnf_factorizada": "python ∧ (presencial ∨ híbrido ∨ remoto)",
+        "traza_post": [
+          {
+            "n": 1,
+            "ley": "Distributiva (factor común)",
+            "antes": "python ∧ presencial ∨ python ∧ híbrido ∨ python ∧ remoto",
+            "despues": "python ∧ (presencial ∨ híbrido ∨ remoto)",
+            "expresion": "python ∧ (presencial ∨ híbrido ∨ remoto)",
+            "arbol": {
+              "tipo": "Y",
+              "hijos": [
+                {
+                  "tipo": "VAR",
+                  "nombre": "python"
+                },
+                {
+                  "tipo": "O",
+                  "hijos": [
+                    {
+                      "tipo": "VAR",
+                      "nombre": "presencial"
+                    },
+                    {
+                      "tipo": "VAR",
+                      "nombre": "híbrido"
+                    },
+                    {
+                      "tipo": "VAR",
+                      "nombre": "remoto"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "final": {
+        "texto": "python ∧ (remoto ∨ híbrido ∨ presencial)",
+        "palabras": "python AND (remoto OR híbrido OR presencial)",
+        "arbol": {
+          "tipo": "Y",
+          "hijos": [
+            {
+              "tipo": "VAR",
+              "nombre": "python"
+            },
+            {
+              "tipo": "O",
+              "hijos": [
+                {
+                  "tipo": "VAR",
+                  "nombre": "remoto"
+                },
+                {
+                  "tipo": "VAR",
+                  "nombre": "híbrido"
+                },
+                {
+                  "tipo": "VAR",
+                  "nombre": "presencial"
+                }
+              ]
+            }
+          ]
+        },
+        "literales": 4,
+        "metodo": "algebraica"
+      },
+      "equivalencia": {
+        "variables": [
+          "python",
+          "remoto",
+          "híbrido",
+          "presencial"
+        ],
+        "equivalentes": true,
+        "filas": [
+          {
+            "valores": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "original": 1,
+            "optimizada": 1
+          },
+          {
+            "valores": [
+              1,
+              1,
+              1,
+              0
+            ],
+            "original": 1,
+            "optimizada": 1
+          },
+          {
+            "valores": [
+              1,
+              1,
+              0,
+              1
+            ],
+            "original": 1,
+            "optimizada": 1
+          },
+          {
+            "valores": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "original": 1,
+            "optimizada": 1
+          },
+          {
+            "valores": [
+              1,
+              0,
+              1,
+              1
+            ],
+            "original": 1,
+            "optimizada": 1
+          },
+          {
+            "valores": [
+              1,
+              0,
+              1,
+              0
+            ],
+            "original": 1,
+            "optimizada": 1
+          },
+          {
+            "valores": [
+              1,
+              0,
+              0,
+              1
+            ],
+            "original": 1,
+            "optimizada": 1
+          },
+          {
+            "valores": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "original": 0,
+            "optimizada": 0
+          },
+          {
+            "valores": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "original": 0,
+            "optimizada": 0
+          },
+          {
+            "valores": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "original": 0,
+            "optimizada": 0
+          },
+          {
+            "valores": [
+              0,
+              1,
+              0,
+              1
+            ],
+            "original": 0,
+            "optimizada": 0
+          },
+          {
+            "valores": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "original": 0,
+            "optimizada": 0
+          },
+          {
+            "valores": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "original": 0,
+            "optimizada": 0
+          },
+          {
+            "valores": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "original": 0,
+            "optimizada": 0
+          },
+          {
+            "valores": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "original": 0,
+            "optimizada": 0
+          },
+          {
+            "valores": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "original": 0,
+            "optimizada": 0
+          }
+        ]
+      },
+      "aviso": "",
+      "coleccion": {
+        "N": 1000,
+        "literales_antes": 6,
+        "literales_despues": 4,
+        "peor_caso_antes": 6000,
+        "peor_caso_despues": 4000,
+        "ahorro_peor_caso_pct": 33.3,
+        "reales_antes": 3087,
+        "reales_despues": 1216,
+        "ahorro_real_pct": 60.6,
+        "resultados_antes": 115,
+        "resultados_despues": 115,
+        "mismos_resultados": true
+      },
+      "muestra_ofertas": [
+        {
+          "id": 25,
+          "titulo": "Desarrollador/a python · semi · híbrido",
+          "terminos": [
+            "híbrido",
+            "python",
+            "semi"
+          ]
+        },
+        {
+          "id": 37,
+          "titulo": "Desarrollador/a python · semi · presencial",
+          "terminos": [
+            "presencial",
+            "python",
+            "semi"
+          ]
+        },
+        {
+          "id": 49,
+          "titulo": "Desarrollador/a python · senior · híbrido",
+          "terminos": [
+            "docker",
+            "híbrido",
+            "python",
+            "senior"
+          ]
+        },
+        {
+          "id": 53,
+          "titulo": "Desarrollador/a python · junior · remoto",
+          "terminos": [
+            "docker",
+            "junior",
+            "python",
+            "remoto",
+            "sql"
+          ]
+        },
+        {
+          "id": 66,
+          "titulo": "Desarrollador/a python · semi · híbrido",
+          "terminos": [
+            "aws",
+            "docker",
+            "híbrido",
+            "python",
+            "react",
+            "semi"
+          ]
+        },
+        {
+          "id": 78,
+          "titulo": "Desarrollador/a python · semi · presencial",
+          "terminos": [
+            "aws",
+            "presencial",
+            "python",
+            "semi"
+          ]
+        },
+        {
+          "id": 83,
+          "titulo": "Desarrollador/a python · junior · híbrido",
+          "terminos": [
+            "git",
+            "híbrido",
+            "junior",
+            "python",
+            "react"
+          ]
+        },
+        {
+          "id": 121,
+          "titulo": "Desarrollador/a python · senior · híbrido",
+          "terminos": [
+            "aws",
+            "híbrido",
+            "python",
+            "senior"
+          ]
+        },
+        {
+          "id": 129,
+          "titulo": "Desarrollador/a python · semi · remoto",
+          "terminos": [
+            "python",
+            "remoto",
+            "semi"
+          ]
+        },
+        {
+          "id": 136,
+          "titulo": "Desarrollador/a python · senior · presencial",
+          "terminos": [
+            "linux",
+            "presencial",
+            "python",
+            "react",
+            "senior"
+          ]
+        }
+      ]
+    }
+  },
+  "NOT (python OR java) AND NOT (NOT sql)": {
+    "ok": true,
+    "datos": {
+      "consulta": "NOT (python OR java) AND NOT (NOT sql)",
+      "tokens": [
+        {
+          "tipo": "NO",
+          "valor": "NOT"
+        },
+        {
+          "tipo": "(",
+          "valor": "("
+        },
+        {
+          "tipo": "VAR",
+          "valor": "python"
+        },
+        {
+          "tipo": "O",
+          "valor": "OR"
+        },
+        {
+          "tipo": "VAR",
+          "valor": "java"
+        },
+        {
+          "tipo": ")",
+          "valor": ")"
+        },
+        {
+          "tipo": "Y",
+          "valor": "AND"
+        },
+        {
+          "tipo": "NO",
+          "valor": "NOT"
+        },
+        {
+          "tipo": "(",
+          "valor": "("
+        },
+        {
+          "tipo": "NO",
+          "valor": "NOT"
+        },
+        {
+          "tipo": "VAR",
+          "valor": "sql"
+        },
+        {
+          "tipo": ")",
+          "valor": ")"
+        }
+      ],
+      "variables": [
+        "python",
+        "java",
+        "sql"
+      ],
+      "original": {
+        "texto": "¬(python ∨ java) ∧ ¬¬sql",
+        "palabras": "NOT (python OR java) AND NOT NOT sql",
+        "arbol": {
+          "tipo": "Y",
+          "hijos": [
+            {
+              "tipo": "NO",
+              "hijos": [
+                {
+                  "tipo": "O",
+                  "hijos": [
+                    {
+                      "tipo": "VAR",
+                      "nombre": "python"
+                    },
+                    {
+                      "tipo": "VAR",
+                      "nombre": "java"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tipo": "NO",
+              "hijos": [
+                {
+                  "tipo": "NO",
+                  "hijos": [
+                    {
+                      "tipo": "VAR",
+                      "nombre": "sql"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "literales": 3
+      },
+      "traza": [
+        {
+          "n": 1,
+          "ley": "De Morgan",
+          "antes": "¬(python ∨ java)",
+          "despues": "¬python ∧ ¬java",
+          "expresion": "¬python ∧ ¬java ∧ ¬¬sql",
+          "arbol": {
+            "tipo": "Y",
+            "hijos": [
+              {
+                "tipo": "Y",
+                "hijos": [
+                  {
+                    "tipo": "NO",
+                    "hijos": [
+                      {
+                        "tipo": "VAR",
+                        "nombre": "python"
+                      }
+                    ]
+                  },
+                  {
+                    "tipo": "NO",
+                    "hijos": [
+                      {
+                        "tipo": "VAR",
+                        "nombre": "java"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tipo": "NO",
+                "hijos": [
+                  {
+                    "tipo": "NO",
+                    "hijos": [
+                      {
+                        "tipo": "VAR",
+                        "nombre": "sql"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "n": 2,
+          "ley": "Doble negación",
+          "antes": "¬¬sql",
+          "despues": "sql",
+          "expresion": "¬python ∧ ¬java ∧ sql",
+          "arbol": {
+            "tipo": "Y",
+            "hijos": [
+              {
+                "tipo": "Y",
+                "hijos": [
+                  {
+                    "tipo": "NO",
+                    "hijos": [
+                      {
+                        "tipo": "VAR",
+                        "nombre": "python"
+                      }
+                    ]
+                  },
+                  {
+                    "tipo": "NO",
+                    "hijos": [
+                      {
+                        "tipo": "VAR",
+                        "nombre": "java"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tipo": "VAR",
+                "nombre": "sql"
+              }
+            ]
+          }
+        },
+        {
+          "n": 3,
+          "ley": "Asociativa",
+          "antes": "¬python ∧ ¬java ∧ sql",
+          "despues": "¬python ∧ ¬java ∧ sql",
+          "expresion": "¬python ∧ ¬java ∧ sql",
+          "arbol": {
+            "tipo": "Y",
+            "hijos": [
+              {
+                "tipo": "NO",
+                "hijos": [
+                  {
+                    "tipo": "VAR",
+                    "nombre": "python"
+                  }
+                ]
+              },
+              {
+                "tipo": "NO",
+                "hijos": [
+                  {
+                    "tipo": "VAR",
+                    "nombre": "java"
+                  }
+                ]
+              },
+              {
+                "tipo": "VAR",
+                "nombre": "sql"
+              }
+            ]
+          }
+        }
+      ],
+      "algebraica": {
+        "texto": "¬python ∧ ¬java ∧ sql",
+        "literales": 3
+      },
+      "qm": {
+        "variables": [
+          "python",
+          "java",
+          "sql"
+        ],
+        "minterminos": [
+          1
+        ],
+        "minterminos_bin": [
+          "001"
+        ],
+        "rondas": [
+          {
+            "grupos": [
+              {
+                "unos": 1,
+                "implicantes": [
+                  "001"
+                ]
+              }
+            ],
+            "combinaciones": [],
+            "primos": [
+              "001"
+            ]
+          }
+        ],
+        "primos": [
+          "001"
+        ],
+        "cobertura": {
+          "001": [
+            1
+          ]
+        },
+        "esenciales": [
+          "001"
+        ],
+        "seleccion": [
+          "001"
+        ],
+        "dnf": "¬python ∧ ¬java ∧ sql",
+        "dnf_factorizada": "¬python ∧ ¬java ∧ sql",
+        "traza_post": []
+      },
+      "final": {
+        "texto": "¬python ∧ ¬java ∧ sql",
+        "palabras": "NOT python AND NOT java AND sql",
+        "arbol": {
+          "tipo": "Y",
+          "hijos": [
+            {
+              "tipo": "NO",
+              "hijos": [
+                {
+                  "tipo": "VAR",
+                  "nombre": "python"
+                }
+              ]
+            },
+            {
+              "tipo": "NO",
+              "hijos": [
+                {
+                  "tipo": "VAR",
+                  "nombre": "java"
+                }
+              ]
+            },
+            {
+              "tipo": "VAR",
+              "nombre": "sql"
+            }
+          ]
+        },
+        "literales": 3,
+        "metodo": "algebraica"
+      },
+      "equivalencia": {
+        "variables": [
+          "python",
+          "java",
+          "sql"
+        ],
+        "equivalentes": true,
+        "filas": [
+          {
+            "valores": [
+              1,
+              1,
+              1
+            ],
+            "original": 0,
+            "optimizada": 0
+          },
+          {
+            "valores": [
+              1,
+              1,
+              0
+            ],
+            "original": 0,
+            "optimizada": 0
+          },
+          {
+            "valores": [
+              1,
+              0,
+              1
+            ],
+            "original": 0,
+            "optimizada": 0
+          },
+          {
+            "valores": [
+              1,
+              0,
+              0
+            ],
+            "original": 0,
+            "optimizada": 0
+          },
+          {
+            "valores": [
+              0,
+              1,
+              1
+            ],
+            "original": 0,
+            "optimizada": 0
+          },
+          {
+            "valores": [
+              0,
+              1,
+              0
+            ],
+            "original": 0,
+            "optimizada": 0
+          },
+          {
+            "valores": [
+              0,
+              0,
+              1
+            ],
+            "original": 1,
+            "optimizada": 1
+          },
+          {
+            "valores": [
+              0,
+              0,
+              0
+            ],
+            "original": 0,
+            "optimizada": 0
+          }
+        ]
+      },
+      "aviso": "",
+      "coleccion": {
+        "N": 1000,
+        "literales_antes": 3,
+        "literales_despues": 3,
+        "peor_caso_antes": 3000,
+        "peor_caso_despues": 3000,
+        "ahorro_peor_caso_pct": 0.0,
+        "reales_antes": 2651,
+        "reales_despues": 2651,
+        "ahorro_real_pct": 0.0,
+        "resultados_antes": 156,
+        "resultados_despues": 156,
+        "mismos_resultados": true
+      },
+      "muestra_ofertas": [
+        {
+          "id": 8,
+          "titulo": "Desarrollador/a javascript · senior · presencial",
+          "terminos": [
+            "inglés",
+            "javascript",
+            "presencial",
+            "senior",
+            "sql"
+          ]
+        },
+        {
+          "id": 12,
+          "titulo": "Desarrollador/a ruby · senior · presencial",
+          "terminos": [
+            "docker",
+            "presencial",
+            "react",
+            "ruby",
+            "senior",
+            "sql"
+          ]
+        },
+        {
+          "id": 27,
+          "titulo": "Desarrollador/a c# · senior · presencial",
+          "terminos": [
+            "aws",
+            "c#",
+            "presencial",
+            "senior",
+            "sql"
+          ]
+        },
+        {
+          "id": 31,
+          "titulo": "Desarrollador/a javascript · senior · presencial",
+          "terminos": [
+            "agile",
+            "git",
+            "javascript",
+            "presencial",
+            "senior",
+            "sql"
+          ]
+        },
+        {
+          "id": 33,
+          "titulo": "Desarrollador/a kotlin · semi · híbrido",
+          "terminos": [
+            "git",
+            "híbrido",
+            "kotlin",
+            "linux",
+            "semi",
+            "sql"
+          ]
+        },
+        {
+          "id": 42,
+          "titulo": "Desarrollador/a c# · junior · híbrido",
+          "terminos": [
+            "agile",
+            "c#",
+            "híbrido",
+            "junior",
+            "react",
+            "sql"
+          ]
+        },
+        {
+          "id": 43,
+          "titulo": "Desarrollador/a c# · senior · remoto",
+          "terminos": [
+            "c#",
+            "remoto",
+            "senior",
+            "sql"
+          ]
+        },
+        {
+          "id": 51,
+          "titulo": "Desarrollador/a c# · junior · híbrido",
+          "terminos": [
+            "c#",
+            "docker",
+            "híbrido",
+            "junior",
+            "sql"
+          ]
+        },
+        {
+          "id": 55,
+          "titulo": "Desarrollador/a ruby · semi · híbrido",
+          "terminos": [
+            "híbrido",
+            "inglés",
+            "linux",
+            "ruby",
+            "semi",
+            "sql"
+          ]
+        },
+        {
+          "id": 57,
+          "titulo": "Desarrollador/a go · senior · remoto",
+          "terminos": [
+            "aws",
+            "go",
+            "linux",
+            "remoto",
+            "senior",
+            "sql"
+          ]
+        }
+      ]
+    }
+  },
+  "python OR (python AND sql)": {
+    "ok": true,
+    "datos": {
+      "consulta": "python OR (python AND sql)",
+      "tokens": [
+        {
+          "tipo": "VAR",
+          "valor": "python"
+        },
+        {
+          "tipo": "O",
+          "valor": "OR"
+        },
+        {
+          "tipo": "(",
+          "valor": "("
+        },
+        {
+          "tipo": "VAR",
+          "valor": "python"
+        },
+        {
+          "tipo": "Y",
+          "valor": "AND"
+        },
+        {
+          "tipo": "VAR",
+          "valor": "sql"
+        },
+        {
+          "tipo": ")",
+          "valor": ")"
+        }
+      ],
+      "variables": [
+        "python",
+        "sql"
+      ],
+      "original": {
+        "texto": "python ∨ python ∧ sql",
+        "palabras": "python OR python AND sql",
+        "arbol": {
+          "tipo": "O",
+          "hijos": [
+            {
+              "tipo": "VAR",
+              "nombre": "python"
+            },
+            {
+              "tipo": "Y",
+              "hijos": [
+                {
+                  "tipo": "VAR",
+                  "nombre": "python"
+                },
+                {
+                  "tipo": "VAR",
+                  "nombre": "sql"
+                }
+              ]
+            }
+          ]
+        },
+        "literales": 3
+      },
+      "traza": [
+        {
+          "n": 1,
+          "ley": "Absorción",
+          "antes": "python ∨ python ∧ sql",
+          "despues": "python",
+          "expresion": "python",
+          "arbol": {
+            "tipo": "VAR",
+            "nombre": "python"
+          }
+        }
+      ],
+      "algebraica": {
+        "texto": "python",
+        "literales": 1
+      },
+      "qm": {
+        "variables": [
+          "python",
+          "sql"
+        ],
+        "minterminos": [
+          2,
+          3
+        ],
+        "minterminos_bin": [
+          "10",
+          "11"
+        ],
+        "rondas": [
+          {
+            "grupos": [
+              {
+                "unos": 1,
+                "implicantes": [
+                  "10"
+                ]
+              },
+              {
+                "unos": 2,
+                "implicantes": [
+                  "11"
+                ]
+              }
+            ],
+            "combinaciones": [
+              [
+                "10",
+                "11",
+                "1-"
+              ]
+            ],
+            "primos": []
+          },
+          {
+            "grupos": [
+              {
+                "unos": 1,
+                "implicantes": [
+                  "1-"
+                ]
+              }
+            ],
+            "combinaciones": [],
+            "primos": [
+              "1-"
+            ]
+          }
+        ],
+        "primos": [
+          "1-"
+        ],
+        "cobertura": {
+          "1-": [
+            2,
+            3
+          ]
+        },
+        "esenciales": [
+          "1-"
+        ],
+        "seleccion": [
+          "1-"
+        ],
+        "dnf": "python",
+        "dnf_factorizada": "python",
+        "traza_post": []
+      },
+      "final": {
+        "texto": "python",
+        "palabras": "python",
+        "arbol": {
+          "tipo": "VAR",
+          "nombre": "python"
+        },
+        "literales": 1,
+        "metodo": "algebraica"
+      },
+      "equivalencia": {
+        "variables": [
+          "python",
+          "sql"
+        ],
+        "equivalentes": true,
+        "filas": [
+          {
+            "valores": [
+              1,
+              1
+            ],
+            "original": 1,
+            "optimizada": 1
+          },
+          {
+            "valores": [
+              1,
+              0
+            ],
+            "original": 1,
+            "optimizada": 1
+          },
+          {
+            "valores": [
+              0,
+              1
+            ],
+            "original": 0,
+            "optimizada": 0
+          },
+          {
+            "valores": [
+              0,
+              0
+            ],
+            "original": 0,
+            "optimizada": 0
+          }
+        ]
+      },
+      "aviso": "",
+      "coleccion": {
+        "N": 1000,
+        "literales_antes": 3,
+        "literales_despues": 1,
+        "peor_caso_antes": 3000,
+        "peor_caso_despues": 1000,
+        "ahorro_peor_caso_pct": 66.7,
+        "reales_antes": 1885,
+        "reales_despues": 1000,
+        "ahorro_real_pct": 46.9,
+        "resultados_antes": 115,
+        "resultados_despues": 115,
+        "mismos_resultados": true
+      },
+      "muestra_ofertas": [
+        {
+          "id": 25,
+          "titulo": "Desarrollador/a python · semi · híbrido",
+          "terminos": [
+            "híbrido",
+            "python",
+            "semi"
+          ]
+        },
+        {
+          "id": 37,
+          "titulo": "Desarrollador/a python · semi · presencial",
+          "terminos": [
+            "presencial",
+            "python",
+            "semi"
+          ]
+        },
+        {
+          "id": 49,
+          "titulo": "Desarrollador/a python · senior · híbrido",
+          "terminos": [
+            "docker",
+            "híbrido",
+            "python",
+            "senior"
+          ]
+        },
+        {
+          "id": 53,
+          "titulo": "Desarrollador/a python · junior · remoto",
+          "terminos": [
+            "docker",
+            "junior",
+            "python",
+            "remoto",
+            "sql"
+          ]
+        },
+        {
+          "id": 66,
+          "titulo": "Desarrollador/a python · semi · híbrido",
+          "terminos": [
+            "aws",
+            "docker",
+            "híbrido",
+            "python",
+            "react",
+            "semi"
+          ]
+        },
+        {
+          "id": 78,
+          "titulo": "Desarrollador/a python · semi · presencial",
+          "terminos": [
+            "aws",
+            "presencial",
+            "python",
+            "semi"
+          ]
+        },
+        {
+          "id": 83,
+          "titulo": "Desarrollador/a python · junior · híbrido",
+          "terminos": [
+            "git",
+            "híbrido",
+            "junior",
+            "python",
+            "react"
+          ]
+        },
+        {
+          "id": 121,
+          "titulo": "Desarrollador/a python · senior · híbrido",
+          "terminos": [
+            "aws",
+            "híbrido",
+            "python",
+            "senior"
+          ]
+        },
+        {
+          "id": 129,
+          "titulo": "Desarrollador/a python · semi · remoto",
+          "terminos": [
+            "python",
+            "remoto",
+            "semi"
+          ]
+        },
+        {
+          "id": 136,
+          "titulo": "Desarrollador/a python · senior · presencial",
+          "terminos": [
+            "linux",
+            "presencial",
+            "python",
+            "react",
+            "senior"
+          ]
+        }
+      ]
+    }
+  }
+}

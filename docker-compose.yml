@@ -1,0 +1,7 @@
+services:
+  app:
+    build: .
+    container_name: optimizador-booleano
+    restart: unless-stopped
+    ports:
+      - "8420:80"

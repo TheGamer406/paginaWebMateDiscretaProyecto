@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Optimizador de consultas con Álgebra de Boole</title>
+<meta name="description" content="Página explicativa e interactiva del optimizador de consultas de búsqueda mediante álgebra de Boole · FUN-03 Matemática Discreta I · CENFOTEC" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E∧%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+<script>
+  // Aplica el tema guardado antes de pintar, para evitar un parpadeo del color equivocado.
+  (function () {
+    try {
+      var guardado = localStorage.getItem("tema");
+      if (guardado === "claro") document.documentElement.setAttribute("data-theme", "light");
+      else if (guardado === "oscuro") document.documentElement.setAttribute("data-theme", "dark");
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<div class="app" id="app">
+
+  <nav class="nav-lateral" aria-label="Secciones de la página">
+    <div class="marca">
+      <span class="marca-simbolo" aria-hidden="true">∧</span>
+      <h1>Optimizador<br /><span>con Álgebra de Boole</span></h1>
+    </div>
+    <ol>
+      <li><a href="#seccion-0" data-seccion="0">0. Consulta</a></li>
+      <li><a href="#seccion-1" data-seccion="1">1. Texto → fórmula</a></li>
+      <li><a href="#seccion-2" data-seccion="2">2. Las leyes, paso a paso</a></li>
+      <li><a href="#seccion-3" data-seccion="3">3. Quine–McCluskey</a></li>
+      <li><a href="#seccion-4" data-seccion="4">4. ¿Es equivalente?</a></li>
+      <li><a href="#seccion-5" data-seccion="5">5. Medición en 1000 ofertas</a></li>
+      <li><a href="#seccion-6" data-seccion="6">6. El código, explicado</a></li>
+      <li><a href="#seccion-7" data-seccion="7">7. Diagrama de flujo</a></li>
+      <li><a href="#seccion-8" data-seccion="8">8. Glosario</a></li>
+    </ol>
+    <div class="acciones">
+      <button id="boton-presentar" type="button" aria-pressed="false"><span aria-hidden="true">▶</span> <span class="texto-presentar">Presentar</span></button>
+      <div class="selector-tema" id="selector-tema" role="radiogroup" aria-label="Tema de color">
+        <button type="button" data-tema="claro" role="radio" aria-checked="false" title="Tema claro">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2 12h2M20 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+        </button>
+        <button type="button" data-tema="auto" role="radio" aria-checked="true" title="Según el sistema">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </button>
+        <button type="button" data-tema="oscuro" role="radio" aria-checked="false" title="Tema oscuro">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div>
+    <header class="cabecera">
+      <form class="caja-consulta" id="form-consulta">
+        <label for="campo-consulta" class="oculto-visual">Consulta de búsqueda</label>
+        <input type="text" id="campo-consulta" name="consulta"
+               placeholder="python AND (remoto OR híbrido) AND NOT senior"
+               autocomplete="off" />
+        <button type="submit" class="primario" id="boton-optimizar">Optimizar</button>
+        <label for="selector-ejemplos" class="oculto-visual">Ejemplos predefinidos</label>
+        <select id="selector-ejemplos">
+          <option value="">— elegir ejemplo —</option>
+          <option value="(R AND S) OR (R AND NOT S)">1. Factorización básica</option>
+          <option value="NOT (NOT A OR NOT B) OR (A AND B AND C)">2. De Morgan + absorción</option>
+          <option value="python AND (remoto OR híbrido) AND NOT senior">3. Ya mínima</option>
+          <option value="(python AND remoto) OR (python AND híbrido) OR (python AND presencial)">4. Factor común</option>
+          <option value="NOT (python OR java) AND NOT (NOT sql)">5. De Morgan doble</option>
+          <option value="python OR (python AND sql)">6. Absorción simple</option>
+        </select>
+      </form>
+      <p class="ayuda-precedencia">
+        Operadores aceptados: <code>AND OR NOT</code>, <code class="simbolo">∧ ∨ ¬</code> o <code>&amp; | !</code>.
+        Precedencia: <code class="simbolo">¬ &gt; ∧ &gt; ∨</code> (igual que en la lógica proposicional). Usa paréntesis para cambiar el orden.
+      </p>
+      <div id="caja-error" class="caja-error" role="alert" aria-live="assertive"></div>
+      <div class="estado-pyodide" id="estado-pyodide" aria-live="polite">
+        <span class="punto-estado" id="punto-estado"></span>
+        <span id="texto-estado">Cargando el entorno de Python en el navegador…</span>
+      </div>
+    </header>
+
+    <main class="contenido" aria-live="polite">
+
+      <section class="seccion" id="seccion-0">
+        <h2>0. De una búsqueda a una fórmula lógica</h2>
+        <p class="subtitulo">
+          Una consulta como <code>python AND (remoto OR híbrido) AND NOT senior</code> es, en el fondo, una
+          fórmula de lógica proposicional. Con las leyes del álgebra de Boole se puede reescribir en una fórmula
+          <strong>equivalente</strong> con menos literales — y por eso se hacen <strong>menos comparaciones</strong>
+          al evaluar la misma colección de documentos.
+        </p>
+        <div class="panel tarjeta-resumen" id="tarjeta-resumen" hidden>
+          <div class="formula">
+            <span id="resumen-original">—</span>
+            <span class="flecha" aria-hidden="true">⇒</span>
+            <span id="resumen-final">—</span>
+          </div>
+          <div class="metrica">
+            <div class="valor"><span id="resumen-l0">0</span> → <span id="resumen-l1">0</span></div>
+            <div class="etiqueta">literales (L)</div>
+          </div>
+          <div class="metrica">
+            <div class="valor" id="resumen-ahorro">0 %</div>
+            <div class="etiqueta">ahorro de comparaciones (peor caso)</div>
+          </div>
+          <div class="metrica">
+            <div class="valor"><span class="marca-equivalente" id="resumen-equivalente">—</span></div>
+            <div class="etiqueta">equivalencia verificada</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="seccion" id="seccion-1">
+        <h2>1. Del texto a una fórmula: tokenizar y analizar</h2>
+        <p class="subtitulo">El texto de la consulta se separa en piezas (tokens) y luego se organiza en un árbol que respeta la precedencia <code class="simbolo">¬ &gt; ∧ &gt; ∨</code>.</p>
+        <div class="panel">
+          <h3>Tokens</h3>
+          <div class="fichas-tokens" id="fichas-tokens"></div>
+        </div>
+        <div class="panel">
+          <h3>Árbol lógico</h3>
+          <p class="subtitulo" style="font-size:.85rem">Pasa el cursor (o el foco con teclado) sobre un nodo para resaltar la subfórmula que representa.</p>
+          <div class="contenedor-arbol"><svg class="arbol-logico" id="arbol-original" role="img" aria-label="Árbol lógico de la consulta"></svg></div>
+          <p class="subtitulo" id="arbol-original-preview" style="font-family:var(--fuente-mono);min-height:1.4em" aria-live="polite"></p>
+        </div>
+        <div class="panel">
+          <h3>Mini-ejercicio: la precedencia importa</h3>
+          <p class="subtitulo" style="font-size:.85rem">Escribe otra consulta y compara cómo cambia el árbol al mover un paréntesis, por ejemplo <code>a OR b AND c</code> frente a <code>(a OR b) AND c</code>.</p>
+          <label for="campo-miniejercicio" class="oculto-visual">Consulta de prueba</label>
+          <input type="text" id="campo-miniejercicio" placeholder="a OR b AND c" />
+          <div class="caja-error" id="error-miniejercicio" role="alert"></div>
+          <div class="contenedor-arbol"><svg class="arbol-logico" id="arbol-miniejercicio" role="img" aria-label="Árbol lógico de la consulta de prueba"></svg></div>
+          <p class="subtitulo" id="arbol-miniejercicio-preview" style="font-family:var(--fuente-mono);min-height:1.4em" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="seccion" id="seccion-2">
+        <h2>2. Las leyes del álgebra de Boole, paso a paso</h2>
+        <p class="subtitulo">Cada paso aplica <em>una sola</em> ley sobre la subfórmula más interna donde es posible, hasta llegar a un punto en que ninguna ley aplica más.</p>
+        <div class="panel">
+          <div class="reproductor-controles">
+            <button type="button" id="paso-reiniciar" aria-label="Reiniciar">⏮ Reiniciar</button>
+            <button type="button" id="paso-anterior" aria-label="Paso anterior">◀ Anterior</button>
+            <button type="button" id="paso-reproducir" aria-label="Reproducir automáticamente">▶ Reproducir</button>
+            <button type="button" id="paso-siguiente" aria-label="Paso siguiente">Siguiente ▶</button>
+            <span class="contador-paso" id="contador-paso">Paso 0 de 0</span>
+          </div>
+          <div id="traza-vacia" class="aviso" hidden>Ninguna ley aplica: la consulta ya estaba simplificada.</div>
+          <div id="paso-ley" class="paso-ley" hidden>
+            <span class="nombre-ley" id="paso-nombre-ley">—</span>
+            <div class="paso-transformacion">
+              <span class="antes" id="paso-antes">—</span>
+              <span aria-hidden="true">⇒</span>
+              <span class="despues" id="paso-despues">—</span>
+            </div>
+            <p>Fórmula completa tras este paso: <code id="paso-expresion"></code></p>
+            <div class="contenedor-arbol"><svg class="arbol-logico" id="arbol-traza" role="img" aria-label="Árbol lógico tras el paso actual"></svg></div>
+            <div class="ley-matematica" id="ley-matematica"></div>
+          </div>
+          <p>Literales: <strong><span id="traza-l-actual">0</span></strong> de <strong><span id="traza-l-inicial">0</span></strong> iniciales</p>
+          <div class="barra-literales"><span id="barra-literales" style="width:100%"></span></div>
+        </div>
+      </section>
+
+      <section class="seccion" id="seccion-3">
+        <h2>3. Quine–McCluskey: minimización garantizada</h2>
+        <p class="subtitulo">Para consultas de hasta 10 variables, el programa también calcula la forma mínima exacta por el método de Quine–McCluskey y la compara con la obtenida solo con las leyes.</p>
+        <div id="qm-no-disponible" class="aviso" hidden></div>
+        <div id="qm-contenido" hidden>
+          <div class="pestanas" role="tablist" id="qm-pestanas">
+            <button type="button" role="tab" data-panel="qm-minterminos" class="activa">Minterminos</button>
+            <button type="button" role="tab" data-panel="qm-rondas">Combinaciones por rondas</button>
+            <button type="button" role="tab" data-panel="qm-primos">Implicantes primos</button>
+            <button type="button" role="tab" data-panel="qm-cobertura">Tabla de cobertura</button>
+          </div>
+          <div class="panel panel-pestana" id="qm-minterminos"></div>
+          <div class="panel panel-pestana" id="qm-rondas" hidden></div>
+          <div class="panel panel-pestana" id="qm-primos" hidden></div>
+          <div class="panel panel-pestana" id="qm-cobertura" hidden></div>
+          <div class="panel" id="qm-resultado"></div>
+          <div class="panel">
+            <button type="button" id="qm-ejemplo-consenso">Ver un caso donde QM gana</button>
+            <p class="subtitulo" style="font-size:.85rem">Carga <code>(A AND B) OR (NOT A AND C) OR (B AND C)</code>: las leyes no eliminan el tercer término, pero Quine–McCluskey sí, porque es un implicante primo que no es esencial.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="seccion" id="seccion-4">
+        <h2>4. ¿Es realmente equivalente? La tabla de verdad</h2>
+        <p class="subtitulo">
+          <code class="simbolo">φ ≡ ψ</code> significa <code class="simbolo">∀ d ∈ U, φ(d) = ψ(d)</code>: para
+          <strong>todas</strong> las asignaciones de verdad las dos fórmulas coinciden. Bastaría un solo caso en que
+          difieran (<code class="simbolo">∃ d ∈ U, φ(d) ≠ ψ(d)</code>) para que no sean equivalentes.
+        </p>
+        <div id="truth-no-disponible" class="aviso" hidden></div>
+        <div id="truth-contenido" hidden>
+          <div class="controles-tabla">
+            <button type="button" id="truth-filtro-todas" class="activa">Ver todas las filas</button>
+            <button type="button" id="truth-filtro-verdaderas">Ver solo filas donde la fórmula es verdadera</button>
+          </div>
+          <p>Veredicto: <strong class="marca-equivalente" id="truth-veredicto">—</strong></p>
+          <div class="tabla-scroll"><table id="tabla-verdad"></table></div>
+        </div>
+      </section>
+
+      <section class="seccion" id="seccion-5">
+        <h2>5. Medición sobre una colección de ofertas de empleo</h2>
+        <p class="subtitulo">La misma consulta, antes y después de optimizar, se ejecuta sobre una colección sintética de ofertas de empleo para medir el ahorro real de comparaciones.</p>
+        <div class="panel">
+          <form id="form-coleccion" style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">
+            <label for="coleccion-n">Número de ofertas (N):
+              <select id="coleccion-n">
+                <option value="1000" selected>1000</option>
+                <option value="2000">2000</option>
+                <option value="5000">5000</option>
+              </select>
+            </label>
+            <label for="coleccion-semilla">Semilla:
+              <input type="number" id="coleccion-semilla" value="2026" class="campo-semilla" />
+            </label>
+            <button type="submit" class="primario">Recalcular</button>
+          </form>
+        </div>
+        <div class="panel">
+          <h3>Peor caso (<code class="simbolo">C = N × L</code>) frente a comparaciones reales</h3>
+          <p class="subtitulo" style="font-size:.85rem">El <strong>peor caso</strong> supone evaluar todos los literales en todas las ofertas; las <strong>reales</strong> se detienen en cuanto el resultado de un AND/OR ya se conoce (cortocircuito).</p>
+          <div id="coleccion-grafico-contenedor"><svg class="grafico-barras" id="grafico-coleccion" role="img" aria-label="Comparación antes y después de optimizar"></svg></div>
+          <div class="leyenda-grafico">
+            <span><span class="muestra" style="background:var(--color-ambar)"></span>Antes</span>
+            <span><span class="muestra" style="background:var(--color-turquesa)"></span>Después</span>
+          </div>
+        </div>
+        <div class="tarjeta-resumen panel" id="coleccion-tarjetas"></div>
+        <div class="panel">
+          <h3>Primeras ofertas que cumplen la consulta</h3>
+          <div class="tabla-scroll"><table id="tabla-ofertas"></table></div>
+        </div>
+      </section>
+
+      <section class="seccion" id="seccion-6">
+        <h2>6. El código, explicado</h2>
+        <p class="subtitulo">Este es el archivo real que corre dentro del navegador (vía Pyodide), no una copia reescrita. A la derecha, una explicación en lenguaje llano de la etapa seleccionada.</p>
+        <div class="indice-etapas" id="indice-etapas"></div>
+        <div class="explorador-codigo">
+          <div class="visor-codigo" id="visor-codigo" tabindex="0" aria-label="Código fuente de optimizador_booleano.py"></div>
+          <div class="panel" id="explicacion-codigo"></div>
+        </div>
+        <div class="panel" id="ideas-clave"></div>
+      </section>
+
+      <section class="seccion" id="seccion-7">
+        <h2>7. Diagrama de flujo interactivo</h2>
+        <p class="subtitulo">Al ejecutar una consulta, el recorrido real del algoritmo se ilumina paso a paso. Cada nodo lleva a la sección correspondiente de la página.</p>
+        <div class="panel">
+          <div class="diagrama-flujo" id="diagrama-flujo"></div>
+        </div>
+      </section>
+
+      <section class="seccion" id="seccion-8">
+        <h2>8. Glosario y variables</h2>
+        <p class="subtitulo">Los símbolos y cantidades que usa el optimizador, con un ejemplo vivo tomado de la consulta actual.</p>
+        <label for="glosario-filtro" class="oculto-visual">Filtrar glosario</label>
+        <input type="text" id="glosario-filtro" class="glosario-filtro-input" placeholder="Filtrar por símbolo o palabra…" />
+        <dl class="glosario-grid" id="glosario"></dl>
+        <p class="referencias">
+          Referencias: Burris y Legris (2021); Doerr y Levasseur (s. f.); Krambeck (2016); Manning et al. (2008);
+          PostgreSQL Global Development Group (s. f.); University of Southern California Libraries (s. f.).
+        </p>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div class="barra-presentacion" id="barra-presentacion" hidden><span id="barra-presentacion-relleno"></span></div>
+<div class="numero-diapositiva" id="numero-diapositiva" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
