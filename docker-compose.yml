@@ -5,3 +5,13 @@ services:
     restart: unless-stopped
     ports:
       - "8420:80"
+    networks:
+      - default
+      - tunel
+
+networks:
+  # Red donde vive el contenedor de cloudflared (proyecto wishlistideas),
+  # para que el túnel alcance a este servicio como http://optimizador-booleano:80
+  tunel:
+    external: true
+    name: wishlistideas_internal
