@@ -54,7 +54,7 @@ export function init() {
   dom.reproducir.addEventListener("click", alternarReproduccion);
 
   let seccionVisible = false;
-  const seccion = document.getElementById("seccion-2");
+  const seccion = document.getElementById("seccion-leyes");
   if ("IntersectionObserver" in window && seccion) {
     new IntersectionObserver(([entrada]) => {
       seccionVisible = entrada.isIntersecting;
@@ -63,6 +63,7 @@ export function init() {
 
   document.addEventListener("keydown", (ev) => {
     if (!seccionVisible) return;
+    if (document.getElementById("app").classList.contains("presentando")) return; // ↑/↓ lo manejan las diapositivas
     const campo = ev.target.tagName;
     if (campo === "INPUT" || campo === "SELECT" || campo === "TEXTAREA") return;
     if (ev.key === "ArrowRight") irA(pasoActual + 1);

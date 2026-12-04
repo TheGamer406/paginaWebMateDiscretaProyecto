@@ -2,7 +2,7 @@
 
 const ETAPAS = [
   {
-    titulo: "1. Tokenizar",
+    titulo: "Tokenizar",
     funciones: "tokenizar",
     rango: [149, 161],
     explicacion:
@@ -11,7 +11,7 @@ const ETAPAS = [
       "Usa una sola expresión regular y no entiende todavía de precedencia: eso lo hace la siguiente etapa.",
   },
   {
-    titulo: "2 y 3. Analizar sintácticamente",
+    titulo: "Analizar",
     funciones: "parsear, _Analizador",
     rango: [164, 229],
     explicacion:
@@ -20,7 +20,7 @@ const ETAPAS = [
       "(falta un paréntesis, falta un término...) lanza ErrorSintaxis con un mensaje señalando la posición.",
   },
   {
-    titulo: "3. Variables y literales",
+    titulo: "Contar",
     funciones: "variables, contar_literales",
     rango: [235, 261],
     explicacion:
@@ -28,7 +28,7 @@ const ETAPAS = [
       "contar_literales() cuenta cuántas veces aparece una variable, negada o no (define L).",
   },
   {
-    titulo: "4. Simplificar con las leyes",
+    titulo: "Simplificar",
     funciones: "simplificar, _una_vez y las reglas _regla_*",
     rango: [318, 507],
     explicacion:
@@ -38,7 +38,7 @@ const ETAPAS = [
       "_una_vez hasta que ninguna regla aplica en ningún lado: ahí la fórmula quedó en un punto fijo.",
   },
   {
-    titulo: "5. Quine–McCluskey",
+    titulo: "Quine–McCluskey",
     funciones: "forma_minima_qm, quine_mccluskey",
     rango: [595, 673],
     explicacion:
@@ -49,7 +49,7 @@ const ETAPAS = [
       "de las leyes, siempre encuentra el mínimo global.",
   },
   {
-    titulo: "6. Elegir la versión final",
+    titulo: "Elegir",
     funciones: "optimizar",
     rango: [783, 802],
     explicacion:
@@ -58,7 +58,7 @@ const ETAPAS = [
       "equivalencia con la original antes de devolver el resultado.",
   },
   {
-    titulo: "7. Verificar la equivalencia",
+    titulo: "Verificar",
     funciones: "verificar_equivalencia",
     rango: [521, 537],
     explicacion:
@@ -67,7 +67,7 @@ const ETAPAS = [
       "equivalencia es falsa; si ninguna difiere, φ ≡ ψ.",
   },
   {
-    titulo: "8. Medir sobre la colección",
+    titulo: "Medir",
     funciones: "generar_ofertas, evaluar_en_documento, comparar_en_coleccion",
     rango: [691, 760],
     explicacion:
@@ -129,7 +129,7 @@ export async function init() {
   };
 
   dom.indice.innerHTML = ETAPAS.map(
-    (e, i) => `<button type="button" data-etapa="${i}">${e.titulo} — <code>${e.funciones}</code></button>`
+    (e, i) => `<button type="button" data-etapa="${i}"><b>${i + 1}. ${e.titulo}</b></button>`
   ).join("");
   dom.indice.querySelectorAll("button").forEach((b) =>
     b.addEventListener("click", () => mostrarEtapa(Number(b.dataset.etapa), true))
@@ -163,9 +163,9 @@ export async function init() {
 
 function mostrarEtapa(i, desplazar = false) {
   const etapa = ETAPAS[i];
-  dom.indice.querySelectorAll("button").forEach((b, idx) => b.classList.toggle("activa", idx === i));
+  dom.indice.querySelectorAll("button").forEach((b, idx) => { b.classList.toggle("activa", idx === i); b.setAttribute("aria-pressed", String(idx === i)); });
   dom.explicacion.innerHTML = `
-    <h3>${etapa.titulo}</h3>
+    <h3>${i + 1}. ${etapa.titulo}</h3>
     <p><code>${etapa.funciones}</code> (líneas ${etapa.rango[0]}–${etapa.rango[1]})</p>
     <p>${etapa.explicacion}</p>`;
   dom.visor.querySelectorAll("li.resaltada").forEach((li) => li.classList.remove("resaltada"));

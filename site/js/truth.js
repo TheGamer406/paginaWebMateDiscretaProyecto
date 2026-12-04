@@ -25,6 +25,8 @@ function cambiarFiltro(valor) {
   soloVerdaderas = valor;
   dom.filtroTodas.classList.toggle("activa", !valor);
   dom.filtroVerdaderas.classList.toggle("activa", valor);
+  dom.filtroTodas.setAttribute("aria-pressed", String(!valor));
+  dom.filtroVerdaderas.setAttribute("aria-pressed", String(valor));
   renderTabla();
 }
 

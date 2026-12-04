@@ -6,14 +6,8 @@ import * as truth from "./js/truth.js";
 import * as collection from "./js/collection.js";
 import * as code from "./js/code.js";
 
-const CONSULTAS_DEMO = [
-  "(R AND S) OR (R AND NOT S)",
-  "NOT (NOT A OR NOT B) OR (A AND B AND C)",
-  "python AND (remoto OR híbrido) AND NOT senior",
-  "(python AND remoto) OR (python AND híbrido) OR (python AND presencial)",
-  "NOT (python OR java) AND NOT (NOT sql)",
-  "python OR (python AND sql)",
-];
+// La demostración arranca con un ejemplo donde se ve el ahorro.
+const CONSULTA_INICIAL = "(python AND remoto) OR (python AND híbrido) OR (python AND presencial)";
 
 const estado = {
   pyodide: null,
@@ -33,10 +27,13 @@ function el(id) {
 
 function cachearDom() {
   [
-    "form-consulta", "campo-consulta", "boton-optimizar", "selector-ejemplos",
+    "form-consulta", "campo-consulta", "boton-optimizar", "ejemplos",
     "caja-error", "estado-pyodide", "punto-estado", "texto-estado",
     "tarjeta-resumen", "resumen-original", "resumen-final", "resumen-l0", "resumen-l1",
-    "resumen-ahorro", "resumen-equivalente",
+    "resumen-ahorro", "resumen-equivalente", "resumen-c0", "resumen-c1", "barra-c0", "barra-c1",
+    "cuadros-antes", "cuadros-despues", "casos-prueba", "mando-presentacion", "diapositiva-anterior",
+    "diapositiva-siguiente", "salir-presentacion", "ruta-flujo", "visor-figuras", "figuras-pestanas",
+    "figura-imagen", "figura-leyenda",
     "fichas-tokens", "arbol-original", "arbol-original-preview",
     "campo-miniejercicio", "error-miniejercicio", "arbol-miniejercicio", "arbol-miniejercicio-preview",
     "diagrama-flujo", "glosario", "glosario-filtro",
@@ -101,7 +98,7 @@ async function activarModoRespaldo() {
     estado.ejemplosRespaldo = await resp.json();
     marcarEstado(
       "error",
-      "No se pudo cargar Pyodide: se muestran resultados precalculados de los 6 ejemplos. No es posible escribir una consulta nueva."
+      "No se pudo cargar Pyodide: se muestran resultados precalculados de los ejemplos. No es posible escribir una consulta nueva."
     );
     dom["campo-consulta"].disabled = true;
     dom["campo-miniejercicio"].disabled = true;
@@ -125,7 +122,7 @@ function ejecutarConsulta(consultaTexto, n = 1000, semilla = 2026) {
     r = estado.ejemplosRespaldo[consultaTexto];
     if (!r) {
       mostrarError(
-        "Sin Pyodide solo se pueden ver los 6 ejemplos predefinidos del menú. Elige uno de la lista."
+        "Sin Pyodide solo se pueden ver los ejemplos predefinidos. Elige uno de los botones."
       );
       return;
     }
@@ -163,6 +160,10 @@ function renderTodo(datos) {
   collection.cargar(datos);
   renderGlosario(datos);
   actualizarDiagramaFlujo(true);
+  document.querySelectorAll(".consulta-actual").forEach((n) => (n.textContent = estado.consultaActual));
+  document.querySelectorAll(".chip-ejemplo").forEach((c) =>
+    c.classList.toggle("activa", c.dataset.consulta === estado.consultaActual)
+  );
 }
 
 function renderResumen(datos) {
@@ -171,6 +172,16 @@ function renderResumen(datos) {
   dom["resumen-l0"].textContent = String(datos.original.literales);
   dom["resumen-l1"].textContent = String(datos.final.literales);
   dom["resumen-ahorro"].textContent = `${datos.coleccion.ahorro_peor_caso_pct} %`;
+  const c = datos.coleccion;
+  dom["resumen-c0"].textContent = String(c.peor_caso_antes);
+  dom["resumen-c1"].textContent = String(c.peor_caso_despues);
+  dom["barra-c0"].style.width = "100%";
+  dom["barra-c1"].style.width = `${c.peor_caso_antes ? (100 * c.peor_caso_despues) / c.peor_caso_antes : 100}%`;
+  const cuadro = (cls) => `<span class="cuadro ${cls}"></span>`;
+  dom["cuadros-antes"].innerHTML = cuadro("antes").repeat(datos.original.literales);
+  dom["cuadros-despues"].innerHTML =
+    cuadro("despues").repeat(datos.final.literales) +
+    cuadro("quitado").repeat(Math.max(0, datos.original.literales - datos.final.literales));
   const marca = dom["resumen-equivalente"];
   if (datos.equivalencia) {
     marca.textContent = datos.equivalencia.equivalentes ? "✔ equivalentes" : "✘ NO equivalentes";
@@ -259,15 +270,15 @@ function ejecutarMiniEjercicio() {
 // Diagrama de flujo (sección 7)
 // ----------------------------------------------------------------------
 const NODOS_FLUJO = [
-  { id: "entrada", texto: "Entrada: consulta de texto", tipo: "io", seccion: "0" },
-  { id: "sintaxis", texto: "¿Sintaxis válida?", tipo: "decision", seccion: "1" },
-  { id: "ast", texto: "Árbol lógico (AST)", tipo: "proceso", seccion: "1" },
-  { id: "leyes", texto: "Aplicar leyes del álgebra de Boole", tipo: "proceso", seccion: "2" },
-  { id: "qm", texto: "Quine–McCluskey (≤10 variables)", tipo: "proceso", seccion: "3" },
-  { id: "elegir", texto: "Elegir la versión con menos literales", tipo: "decision", seccion: "3" },
-  { id: "verificar", texto: "Verificar equivalencia (tabla de verdad)", tipo: "proceso", seccion: "4" },
-  { id: "medir", texto: "Medir sobre la colección de ofertas", tipo: "proceso", seccion: "5" },
-  { id: "salida", texto: "Salida: consulta optimizada", tipo: "io", seccion: "0" },
+  { id: "entrada", texto: "Entrada: consulta de texto", tipo: "io", seccion: "demo" },
+  { id: "sintaxis", texto: "¿Sintaxis válida?", tipo: "decision", seccion: "modelo" },
+  { id: "ast", texto: "Árbol lógico (AST)", tipo: "proceso", seccion: "modelo" },
+  { id: "leyes", texto: "Aplicar leyes del álgebra de Boole", tipo: "proceso", seccion: "leyes" },
+  { id: "qm", texto: "Quine–McCluskey (≤10 variables)", tipo: "proceso", seccion: "qm" },
+  { id: "elegir", texto: "Elegir la versión con menos literales", tipo: "decision", seccion: "qm" },
+  { id: "verificar", texto: "Verificar equivalencia (tabla de verdad)", tipo: "proceso", seccion: "verdad" },
+  { id: "medir", texto: "Medir sobre la colección de ofertas", tipo: "proceso", seccion: "medicion" },
+  { id: "salida", texto: "Salida: consulta optimizada", tipo: "io", seccion: "demo" },
 ];
 
 function construirDiagramaFlujo() {
@@ -278,7 +289,7 @@ function construirDiagramaFlujo() {
   ).join("");
   dom["diagrama-flujo"].querySelectorAll(".nodo-flujo").forEach((b) => {
     b.addEventListener("click", () => {
-      document.getElementById(`seccion-${b.dataset.seccion}`).scrollIntoView({ behavior: "smooth" });
+      irASeccion(b.dataset.seccion);
     });
   });
 }
@@ -293,6 +304,106 @@ function actualizarDiagramaFlujo(exito) {
 }
 
 // ----------------------------------------------------------------------
+// Casos de prueba (se calculan en vivo con el mismo programa)
+// ----------------------------------------------------------------------
+const CASOS_PRUEBA = [
+  { titulo: "Caso 1: factor común", consulta: "(python AND remoto) OR (python AND híbrido) OR (python AND presencial)" },
+  { titulo: "Caso 2: De Morgan y absorción", consulta: "NOT (NOT python OR NOT remoto) OR (python AND remoto AND sql)" },
+];
+
+function escaparHtml(t) {
+  return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function renderCasos() {
+  const tarjetas = CASOS_PRUEBA.map((caso, i) => {
+    let r = null;
+    try {
+      r = estado.modoRespaldo ? estado.ejemplosRespaldo[caso.consulta] : estado.apiFn(caso.consulta, 1000, 2026);
+    } catch (err) {
+      console.error(err);
+    }
+    if (!r || !r.ok) return `<article class="caso panel"><h3>${caso.titulo}</h3><p class="nota">No se pudo calcular este caso.</p></article>`;
+    const d = r.datos;
+    const c = d.coleccion;
+    const leyes = [...new Set(d.traza.map((p) => p.ley))].join(", ") || "ninguna (ya era mínima)";
+    const eq = d.equivalencia && d.equivalencia.equivalentes;
+    return `<article class="caso panel">
+      <h3>${caso.titulo}</h3>
+      <dl class="caso-datos">
+        <div><dt>Consulta</dt><dd><code>${escaparHtml(d.original.texto)}</code></dd></div>
+        <div><dt>Optimizada</dt><dd><code class="bueno">${escaparHtml(d.final.texto)}</code></dd></div>
+        <div><dt>Leyes aplicadas</dt><dd>${escaparHtml(leyes)}</dd></div>
+      </dl>
+      <div class="tarjetas-metricas compactas">
+        <div class="metrica"><div class="valor">${d.original.literales} → ${d.final.literales}</div><div class="etiqueta">literales</div></div>
+        <div class="metrica"><div class="valor">${c.ahorro_peor_caso_pct} %</div><div class="etiqueta">menos comparaciones (peor caso)</div></div>
+        <div class="metrica"><div class="valor">${c.ahorro_real_pct} %</div><div class="etiqueta">menos comparaciones reales</div></div>
+        <div class="metrica"><div class="valor marca-equivalente ${eq && c.mismos_resultados ? "si" : "no"}">${eq && c.mismos_resultados ? "✔ sí" : "✘ no"}</div><div class="etiqueta">equivalente, mismos ${c.resultados_antes} resultados</div></div>
+      </div>
+      <button type="button" class="probar-caso" data-caso="${i}">Probar en la demostración</button>
+    </article>`;
+  });
+  dom["casos-prueba"].innerHTML = tarjetas.join("");
+  dom["casos-prueba"].querySelectorAll(".probar-caso").forEach((b) =>
+    b.addEventListener("click", () => {
+      const consulta = CASOS_PRUEBA[Number(b.dataset.caso)].consulta;
+      dom["campo-consulta"].value = consulta;
+      ejecutarConsulta(consulta);
+      irASeccion("demo");
+    })
+  );
+}
+
+// ----------------------------------------------------------------------
+// Visor de diagramas de flujo (solo muestra los que existen en assets/)
+// ----------------------------------------------------------------------
+const FIGURAS = [
+  { archivo: "assets/fig1_principal.png", pestana: "Principal", leyenda: "Flujo principal: de la consulta escrita a la consulta optimizada." },
+  { archivo: "assets/fig2_leyes.png", pestana: "Leyes", leyenda: "Simplificación con las leyes del álgebra de Boole." },
+  { archivo: "assets/fig3_quine_mccluskey.png", pestana: "Quine–McCluskey", leyenda: "Minimización exacta con Quine–McCluskey." },
+  { archivo: "assets/fig4_verificacion.png", pestana: "Verificación", leyenda: "Verificación de equivalencia con la tabla de verdad." },
+];
+
+async function iniciarVisorFiguras() {
+  const existen = await Promise.all(
+    FIGURAS.map(
+      (f) =>
+        new Promise((resolver) => {
+          const img = new Image();
+          img.onload = () => resolver(true);
+          img.onerror = () => resolver(false);
+          img.src = f.archivo;
+        })
+    )
+  );
+  const lista = FIGURAS.filter((_, i) => existen[i]);
+  if (!lista.length) {
+    dom["ruta-flujo"].classList.remove("solo-pagina");
+    return;
+  }
+  dom["visor-figuras"].hidden = false;
+  dom["figuras-pestanas"].innerHTML = lista
+    .map((f, i) => `<button type="button" role="tab" data-i="${i}" aria-selected="false">${f.pestana}</button>`)
+    .join("");
+  const mostrar = (i) => {
+    const f = lista[i];
+    dom["figura-imagen"].src = f.archivo;
+    dom["figura-imagen"].alt = `Diagrama de flujo: ${f.leyenda}`;
+    dom["figura-leyenda"].textContent = f.leyenda;
+    dom["figuras-pestanas"].querySelectorAll("button").forEach((b, idx) => {
+      b.classList.toggle("activa", idx === i);
+      b.setAttribute("aria-selected", String(idx === i));
+    });
+  };
+  dom["figuras-pestanas"].querySelectorAll("button").forEach((b) =>
+    b.addEventListener("click", () => mostrar(Number(b.dataset.i)))
+  );
+  dom["figura-imagen"].addEventListener("click", () => dom["figura-imagen"].classList.toggle("ampliada"));
+  mostrar(0);
+}
+
+// ----------------------------------------------------------------------
 // Navegación lateral: resaltar sección visible
 // ----------------------------------------------------------------------
 function iniciarNavegacionActiva() {
@@ -304,7 +415,11 @@ function iniciarNavegacionActiva() {
       entradas.forEach((entrada) => {
         if (!entrada.isIntersecting) return;
         const idx = secciones.indexOf(entrada.target);
-        enlaces.forEach((a, i) => a.classList.toggle("activo", i === idx));
+        enlaces.forEach((a, i) => {
+          a.classList.toggle("activo", i === idx);
+          if (i === idx) a.setAttribute("aria-current", "true");
+          else a.removeAttribute("aria-current");
+        });
       });
     },
     { rootMargin: "-40% 0px -50% 0px" }
@@ -313,34 +428,38 @@ function iniciarNavegacionActiva() {
 }
 
 // ----------------------------------------------------------------------
-// Modo presentación
+// Modo presentación (una sección = una diapositiva)
 // ----------------------------------------------------------------------
 let presentando = false;
 let diapositivaActual = 0;
 function obtenerSecciones() {
-  return Array.from(document.querySelectorAll("main.contenido > section.seccion"));
+  const todas = Array.from(document.querySelectorAll("main.contenido > section.seccion"));
+  return presentando ? todas.filter((s) => !s.classList.contains("solo-pagina")) : todas;
+}
+
+function irASeccion(nombre) {
+  const seccion = document.getElementById(`seccion-${nombre}`);
+  if (!seccion) return;
+  if (presentando) mostrarDiapositiva(obtenerSecciones().indexOf(seccion));
+  else seccion.scrollIntoView({ behavior: "smooth" });
 }
 
 function alternarPresentacion() {
   presentando = !presentando;
   const app = document.getElementById("app");
   app.classList.toggle("presentando", presentando);
+  document.documentElement.classList.toggle("modo-presentacion", presentando);
   dom["boton-presentar"].setAttribute("aria-pressed", String(presentando));
   dom["barra-presentacion"].hidden = !presentando;
-  dom["numero-diapositiva"].hidden = !presentando;
+  dom["mando-presentacion"].hidden = !presentando;
   if (presentando) {
     if (document.documentElement.requestFullscreen) {
       document.documentElement.requestFullscreen().catch(() => {});
     }
-    // El scroll de la página (no el de la diapositiva) queda donde el
-    // usuario lo dejó al navegar normalmente; si no se reinicia aquí, la
-    // primera diapositiva aparece desplazada y se ve cortada por arriba.
     window.scrollTo(0, 0);
-    document.documentElement.scrollTop = 0;
-    document.body.scrollTop = 0;
-    diapositivaActual = 0;
     mostrarDiapositiva(0);
   } else {
+    obtenerSecciones().forEach((s) => s.classList.remove("diapositiva-activa", "diapositiva-larga"));
     if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
   }
 }
@@ -351,13 +470,13 @@ function mostrarDiapositiva(i) {
   secciones.forEach((s, idx) => s.classList.toggle("diapositiva-activa", idx === diapositivaActual));
   dom["barra-presentacion-relleno"].style.width = `${(100 * (diapositivaActual + 1)) / secciones.length}%`;
   dom["numero-diapositiva"].textContent = `${diapositivaActual + 1} / ${secciones.length}`;
+  dom["diapositiva-anterior"].disabled = diapositivaActual === 0;
+  dom["diapositiva-siguiente"].disabled = diapositivaActual === secciones.length - 1;
 
-  if (presentando) window.scrollTo(0, 0);
+  window.scrollTo(0, 0);
   const activa = secciones[diapositivaActual];
   activa.scrollTop = 0;
-  // Si el contenido no cabe en una pantalla, ancla arriba en vez de
-  // centrar (si no, el principio de la diapositiva queda por encima del
-  // borde visible y parece "cargado a la izquierda/arriba").
+  // Si el contenido no cabe en una pantalla, se ancla arriba y se desplaza dentro de la diapositiva.
   requestAnimationFrame(() => {
     activa.classList.toggle("diapositiva-larga", activa.scrollHeight > activa.clientHeight + 4);
   });
@@ -365,9 +484,27 @@ function mostrarDiapositiva(i) {
 
 function manejarTecladoPresentacion(ev) {
   if (!presentando) return;
-  if (ev.key === "ArrowRight") mostrarDiapositiva(diapositivaActual + 1);
-  if (ev.key === "ArrowLeft") mostrarDiapositiva(diapositivaActual - 1);
-  if (ev.key === "Escape") alternarPresentacion();
+  const destino = ev.target;
+  const escribiendo = destino && ["INPUT", "SELECT", "TEXTAREA"].includes(destino.tagName);
+  if (ev.key === "Escape") {
+    // En un campo de texto, Esc primero devuelve el foco a la diapositiva.
+    if (escribiendo) destino.blur();
+    else alternarPresentacion();
+    return;
+  }
+  if (escribiendo || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+  const activa = obtenerSecciones()[diapositivaActual];
+  const siguiente = ["ArrowRight", "PageDown"].includes(ev.key);
+  const anterior = ["ArrowLeft", "PageUp"].includes(ev.key);
+  if (siguiente) { mostrarDiapositiva(diapositivaActual + 1); ev.preventDefault(); }
+  else if (anterior) { mostrarDiapositiva(diapositivaActual - 1); ev.preventDefault(); }
+  else if (ev.key === "Home") mostrarDiapositiva(0);
+  else if (ev.key === "End") mostrarDiapositiva(Infinity);
+  else if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
+    // ↑/↓ manejan el control de la diapositiva (p. ej. «siguiente ley»); si no hay, se desplaza.
+    const boton = activa.querySelector(`[data-tecla="${ev.key === "ArrowDown" ? "abajo" : "arriba"}"]`);
+    if (boton && !boton.disabled) { boton.click(); ev.preventDefault(); }
+  }
 }
 
 // ----------------------------------------------------------------------
@@ -406,18 +543,22 @@ function init() {
     ejecutarConsulta(texto);
   });
 
-  dom["selector-ejemplos"].addEventListener("change", (ev) => {
-    const valor = ev.target.value;
-    if (!valor) return;
-    dom["campo-consulta"].value = valor;
-    ejecutarConsulta(valor);
-  });
+  dom["ejemplos"].querySelectorAll(".chip-ejemplo").forEach((chip) =>
+    chip.addEventListener("click", () => {
+      dom["campo-consulta"].value = chip.dataset.consulta;
+      ejecutarConsulta(chip.dataset.consulta);
+    })
+  );
 
   dom["campo-miniejercicio"].addEventListener("input", debounce(ejecutarMiniEjercicio, 250));
 
   dom["glosario-filtro"].addEventListener("input", filtrarGlosario);
 
   dom["boton-presentar"].addEventListener("click", alternarPresentacion);
+  dom["diapositiva-anterior"].addEventListener("click", () => mostrarDiapositiva(diapositivaActual - 1));
+  dom["diapositiva-siguiente"].addEventListener("click", () => mostrarDiapositiva(diapositivaActual + 1));
+  dom["salir-presentacion"].addEventListener("click", alternarPresentacion);
+  iniciarVisorFiguras();
   document.addEventListener("keydown", manejarTecladoPresentacion);
   document.addEventListener("fullscreenchange", () => {
     if (!document.fullscreenElement && presentando) alternarPresentacion();
@@ -425,8 +566,9 @@ function init() {
 
   marcarEstado("cargando", "Cargando el entorno de Python en el navegador…");
   cargarPyodide().then(() => {
-    ejecutarConsulta(CONSULTAS_DEMO[2]);
-    dom["campo-consulta"].value = CONSULTAS_DEMO[2];
+    ejecutarConsulta(CONSULTA_INICIAL);
+    dom["campo-consulta"].value = CONSULTA_INICIAL;
+    renderCasos();
   });
 }
 
