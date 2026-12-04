@@ -38,10 +38,10 @@ funcionamiento (2 casos de prueba completos), resumen de elementos lógicos, doc
 ## Plan de trabajo de la entrega final
 
 1. Leer la consigna y actualizar este contexto. ✅
-2. **Informe** (agente con Opus): APA, limpio, con estructura de entregable, sin relleno.
+2. ✅ **Informe** (agente con Opus): APA, limpio, con estructura de entregable, sin relleno.
    **Web** (agente con Sonnet + skills de diseño): más limpia, explicativa y demostrativa.
-3. **Presentación** (mismo agente Sonnet de la web): revisar contenido y estructura, aplicar mejoras.
-4. Revisión final de todo y **guion de la presentación**, en dos secciones:
+3. ✅ **Presentación** (mismo agente Sonnet de la web): revisar contenido y estructura, aplicar mejoras.
+4. ✅ Revisión final de todo y **guion de la presentación**, en dos secciones:
    - Sección 1: qué decir, tal cual, slide por slide.
    - Sección 2: resumen y puntos clave de cada slide (material de apoyo).
 
@@ -50,6 +50,9 @@ Decisiones:
 - Informe en `informe/` (fuera de git): .docx en APA 7 exportado a PDF.
 - Diagramas de flujo hechos de cero, básicos y bien explicados: fuentes en `diagramas/`,
   PNG en `site/assets/fig1_principal.png` … `fig4_verificacion.png` (los usan el informe y la web).
+- Guion de la exposición: `informe/Guion_Presentacion.md`.
+- Los dos casos de prueba son los mismos en informe, web y guion (caso 1: De Morgan/absorción 5→2;
+  caso 2: Quine–McCluskey 6→4). Si cambian, cambiarlos en los tres.
 - Los avances 1 y 2 y las correcciones de la profesora los aporta José; se integran al informe al llegar.
 
 Cambios de la web: trabajar con git (commits en español) y subir a GitHub.
