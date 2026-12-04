@@ -307,8 +307,8 @@ function actualizarDiagramaFlujo(exito) {
 // Casos de prueba (se calculan en vivo con el mismo programa)
 // ----------------------------------------------------------------------
 const CASOS_PRUEBA = [
-  { titulo: "Caso 1: factor común", consulta: "(python AND remoto) OR (python AND híbrido) OR (python AND presencial)" },
-  { titulo: "Caso 2: De Morgan y absorción", consulta: "NOT (NOT python OR NOT remoto) OR (python AND remoto AND sql)" },
+  { titulo: "Caso 1: De Morgan, doble negación y absorción", consulta: "NOT (NOT python OR NOT sql) OR (python AND sql AND remoto)" },
+  { titulo: "Caso 2: Quine–McCluskey (teorema del consenso)", consulta: "(sql AND docker) OR (NOT sql AND aws) OR (docker AND aws)" },
 ];
 
 function escaparHtml(t) {
@@ -326,14 +326,17 @@ function renderCasos() {
     if (!r || !r.ok) return `<article class="caso panel"><h3>${caso.titulo}</h3><p class="nota">No se pudo calcular este caso.</p></article>`;
     const d = r.datos;
     const c = d.coleccion;
-    const leyes = [...new Set(d.traza.map((p) => p.ley))].join(", ") || "ninguna (ya era mínima)";
+    const leyesAlg = [...new Set(d.traza.map((p) => p.ley))].join(", ");
+    const leyes = d.final.metodo === "quine-mccluskey"
+      ? `Quine–McCluskey: las leyes solo llegaban a ${d.algebraica.literales} literales`
+      : leyesAlg || "ninguna (ya era mínima)";
     const eq = d.equivalencia && d.equivalencia.equivalentes;
     return `<article class="caso panel">
       <h3>${caso.titulo}</h3>
       <dl class="caso-datos">
         <div><dt>Consulta</dt><dd><code>${escaparHtml(d.original.texto)}</code></dd></div>
         <div><dt>Optimizada</dt><dd><code class="bueno">${escaparHtml(d.final.texto)}</code></dd></div>
-        <div><dt>Leyes aplicadas</dt><dd>${escaparHtml(leyes)}</dd></div>
+        <div><dt>Método aplicado</dt><dd>${escaparHtml(leyes)}</dd></div>
       </dl>
       <div class="tarjetas-metricas compactas">
         <div class="metrica"><div class="valor">${d.original.literales} → ${d.final.literales}</div><div class="etiqueta">literales</div></div>
