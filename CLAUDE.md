@@ -50,10 +50,11 @@ Decisiones:
 - Informe en `informe/` (fuera de git): .docx en APA 7 exportado a PDF.
 - Diagramas de flujo hechos de cero, básicos y bien explicados: fuentes en `diagramas/`,
   PNG en `site/assets/fig1_principal.png` … `fig4_verificacion.png` (los usan el informe y la web).
-- Guion de la exposición: `informe/Guion_Presentacion.md`.
+- Guion de la exposición: `informe/Guion_Presentacion.md` y `.pdf` (6 páginas).
 - Los dos casos de prueba son los mismos en informe, web y guion (caso 1: De Morgan/absorción 5→2;
   caso 2: Quine–McCluskey 6→4). Si cambian, cambiarlos en los tres.
-- Los avances 1 y 2 y las correcciones de la profesora los aporta José; se integran al informe al llegar.
+- Avance 1 (`Optimizador de Consultas (Calificado).pdf`, 100/100, solo correcciones de formato) y
+  avance 2 (la web, 100/100): revisados; la Tabla 1 del informe usa las mismas variables. No citar IA.
 
 Cambios de la web: trabajar con git (commits en español) y subir a GitHub.
 No subir datos personales ni el PDF de la consigna al repo.
