@@ -58,3 +58,8 @@ Decisiones:
 
 Cambios de la web: trabajar con git (commits en español) y subir a GitHub.
 No subir datos personales ni el PDF de la consigna al repo.
+
+Publicación: `md.jmurilloch.dev/optimizador/` (túnel Cloudflare → md-hub → contenedor en :8420).
+Cloudflare guarda JS/CSS 4 h aunque nginx mande `no-cache`: **al cambiar JS o CSS, subir la versión
+`?v=` en `index.html`, `app.js` (imports) y `js/trace.js`**, y reconstruir el contenedor
+(`sudo docker compose up -d --build`, lo ejecuta el usuario).
