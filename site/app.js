@@ -1,10 +1,10 @@
 // Arranque, estado global y navegación de la página.
-import { dibujarArbol } from "./js/tree.js";
-import * as trace from "./js/trace.js";
-import * as qm from "./js/qm.js";
-import * as truth from "./js/truth.js";
-import * as collection from "./js/collection.js";
-import * as code from "./js/code.js";
+import { dibujarArbol } from "./js/tree.js?v=20261205a";
+import * as trace from "./js/trace.js?v=20261205a";
+import * as qm from "./js/qm.js?v=20261205a";
+import * as truth from "./js/truth.js?v=20261205a";
+import * as collection from "./js/collection.js?v=20261205a";
+import * as code from "./js/code.js?v=20261205a";
 
 // La demostración arranca con un ejemplo donde se ve el ahorro.
 const CONSULTA_INICIAL = "(python AND remoto) OR (python AND híbrido) OR (python AND presencial)";

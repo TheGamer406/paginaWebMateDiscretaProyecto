@@ -1,5 +1,5 @@
 // Sección 2: reproductor paso a paso de la traza de leyes aplicadas.
-import { dibujarArbol } from "./tree.js";
+import { dibujarArbol } from "./tree.js?v=20261205a";
 
 const LEYES = {
   "Conmutativa": { notacion: "A ∧ B ≡ B ∧ A    A ∨ B ≡ B ∨ A", ejemplo: "p ∧ q ≡ q ∧ p" },
