@@ -510,6 +510,23 @@ function manejarTecladoPresentacion(ev) {
   }
 }
 
+// En el celular: deslizar el dedo a la izquierda/derecha cambia de diapositiva.
+function iniciarDeslizarPresentacion() {
+  let x0 = null, y0 = null;
+  document.addEventListener("touchstart", (ev) => {
+    if (!presentando || ev.touches.length !== 1) { x0 = null; return; }
+    // No interferir con zonas que se desplazan en horizontal (tablas, código, pestañas).
+    if (ev.target.closest(".tabla-scroll, .visor-codigo, .pestanas, input, textarea, select")) { x0 = null; return; }
+    x0 = ev.touches[0].clientX; y0 = ev.touches[0].clientY;
+  }, { passive: true });
+  document.addEventListener("touchend", (ev) => {
+    if (x0 === null) return;
+    const dx = ev.changedTouches[0].clientX - x0, dy = ev.changedTouches[0].clientY - y0;
+    x0 = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > 1.5 * Math.abs(dy)) mostrarDiapositiva(diapositivaActual + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+}
+
 // ----------------------------------------------------------------------
 // Arranque
 // ----------------------------------------------------------------------
@@ -563,6 +580,7 @@ function init() {
   dom["salir-presentacion"].addEventListener("click", alternarPresentacion);
   iniciarVisorFiguras();
   document.addEventListener("keydown", manejarTecladoPresentacion);
+  iniciarDeslizarPresentacion();
   document.addEventListener("fullscreenchange", () => {
     if (!document.fullscreenElement && presentando) alternarPresentacion();
   });

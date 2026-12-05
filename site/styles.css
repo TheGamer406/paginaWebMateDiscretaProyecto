@@ -514,3 +514,17 @@ code.bueno { color: var(--color-verde); font-weight: 700; }
 .app.presentando .panel-pestana { max-height: 24vh; }
 .app.presentando .panel-ejemplo-qm .nota { display: none; }
 @media (max-width: 540px) { .ejemplos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* presentación en el celular: mando grande abajo y altura real de la pantalla */
+.texto-mando { display: none; }
+.app.presentando section.seccion { height: 100dvh; }
+@media (max-width: 900px) {
+  .app.presentando main.contenido { padding: 0 1rem; }
+  .app.presentando section.seccion { padding: 1.25rem 0 5.5rem; justify-content: flex-start; }
+  .app.presentando .enc h2 { font-size: 1.6rem; }
+  .app.presentando .casos { grid-template-columns: 1fr; }
+  .mando-presentacion { left: 0.5rem; right: 0.5rem; bottom: max(0.5rem, env(safe-area-inset-bottom)); justify-content: space-between; }
+  .mando-presentacion button { min-height: 3rem; font-size: 1rem; }
+  .mando-presentacion #diapositiva-anterior, .mando-presentacion #diapositiva-siguiente { flex: 1; }
+  .texto-mando { display: inline; }
+}
